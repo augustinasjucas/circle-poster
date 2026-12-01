@@ -1,0 +1,18 @@
+% All seven variants, mean incremental accuracy and sample SD.
+\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,71.7) {
+\fs{23}{30}\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}p{10.5cm}@{}*{3}{>{\raggedleft\arraybackslash}p{6.5cm}@{}}}
+\toprule
+\textbf{Method} & {\fs{22}{28}\textbf{CIFAR-100}} & {\fs{22}{28}\textbf{TinyImageNet}} & {\fs{22}{28}\textbf{ImgNet-Subset}} \\
+\midrule
+Random ResNet-18 (BN) & $39.5\pm0.2$ & $18.4\pm0.3$ & $38.7\pm0.4$ \\
+Random ResNet-18 (LN) & $40.2\pm0.2$ & $21.5\pm0.2$ & $41.1\pm0.3$ \\
+Random VGG-13 & $40.0\pm0.2$ & $26.8\pm0.2$ & $38.5\pm0.2$ \\
+Patch-RNN & $21.4\pm0.1$ & $9.7\pm0.1$ & $12.7\pm0.2$ \\
+Conv+Patch-RNN & $26.9\pm0.1$ & $12.6\pm0.1$ & $15.7\pm0.4$ \\
+Scattering & $34.7\pm0.0$ & $23.2\pm0.0$ & $28.9\pm0.0$ \\
+\midrule
+\textbf{BiRC2D (CIRCLE)} & $\boldsymbol{55.9\pm0.3}$ & $\boldsymbol{40.9\pm0.2}$ & $\boldsymbol{53.5\pm0.4}$ \\
+\bottomrule
+\end{tabular}
+};

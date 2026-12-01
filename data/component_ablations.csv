@@ -1,0 +1,43 @@
+component,variant,dataset,mean_accuracy,std_accuracy,final_accuracy,final_std
+extractor,Random ResNet-18 (BN),CIFAR-100,39.5,0.2,31.0,0.2
+extractor,Random ResNet-18 (BN),TinyImageNet,18.4,0.3,11.7,0.1
+extractor,Random ResNet-18 (BN),ImageNet-Subset,38.7,0.4,28.3,0.5
+extractor,Random ResNet-18 (LN),CIFAR-100,40.2,0.2,28.8,0.2
+extractor,Random ResNet-18 (LN),TinyImageNet,21.5,0.2,14.0,0.1
+extractor,Random ResNet-18 (LN),ImageNet-Subset,41.1,0.3,27.4,0.3
+extractor,Random VGG-13,CIFAR-100,40.0,0.2,28.3,0.2
+extractor,Random VGG-13,TinyImageNet,26.8,0.2,17.5,0.2
+extractor,Random VGG-13,ImageNet-Subset,38.5,0.2,24.2,0.2
+extractor,Patch-RNN,CIFAR-100,21.4,0.1,13.6,0.1
+extractor,Patch-RNN,TinyImageNet,9.7,0.1,5.0,0.1
+extractor,Patch-RNN,ImageNet-Subset,12.7,0.2,5.9,0.1
+extractor,Conv + Patch-RNN,CIFAR-100,26.9,0.1,17.4,0.1
+extractor,Conv + Patch-RNN,TinyImageNet,12.6,0.1,6.5,0.1
+extractor,Conv + Patch-RNN,ImageNet-Subset,15.7,0.4,7.3,0.3
+extractor,Scattering transform,CIFAR-100,34.7,0.0,22.9,0.0
+extractor,Scattering transform,TinyImageNet,23.2,0.0,14.4,0.0
+extractor,Scattering transform,ImageNet-Subset,28.9,0.0,16.2,0.1
+extractor,BiRC2D (CIRCLE),CIFAR-100,55.9,0.3,45.3,0.3
+extractor,BiRC2D (CIRCLE),TinyImageNet,40.9,0.2,30.8,0.2
+extractor,BiRC2D (CIRCLE),ImageNet-Subset,53.5,0.4,39.7,0.3
+head,Euclidean NCM,CIFAR-100,23.56,0.2,14.96,0.1
+head,Euclidean NCM,TinyImageNet,14.09,0.1,7.91,0.0
+head,Euclidean NCM,ImageNet-Subset,25.29,0.7,13.83,0.4
+head,Cosine NCM,CIFAR-100,23.48,0.2,14.90,0.1
+head,Cosine NCM,TinyImageNet,14.06,0.0,7.90,0.0
+head,Cosine NCM,ImageNet-Subset,25.26,0.7,13.81,0.4
+head,Ridge RLS,CIFAR-100,50.97,0.1,37.76,0.2
+head,Ridge RLS,TinyImageNet,13.60,7.4,5.49,3.3
+head,Ridge RLS,ImageNet-Subset,48.55,0.1,32.96,0.4
+head,Diagonal LDA,CIFAR-100,24.72,0.1,15.90,0.0
+head,Diagonal LDA,TinyImageNet,15.19,0.1,8.63,0.1
+head,Diagonal LDA,ImageNet-Subset,25.92,0.8,14.31,0.6
+head,FeCAM Mahalanobis,CIFAR-100,49.36,0.1,39.40,0.1
+head,FeCAM Mahalanobis,TinyImageNet,27.41,0.9,19.34,0.7
+head,FeCAM Mahalanobis,ImageNet-Subset,21.58,2.2,11.18,1.4
+head,QDA (class-spec. cov),CIFAR-100,48.04,0.1,37.58,0.2
+head,QDA (class-spec. cov),TinyImageNet,30.78,0.3,21.89,0.3
+head,QDA (class-spec. cov),ImageNet-Subset,34.51,1.2,21.14,0.7
+head,SLDA (CIRCLE),CIFAR-100,55.9,0.3,45.3,0.3
+head,SLDA (CIRCLE),TinyImageNet,40.9,0.2,30.8,0.2
+head,SLDA (CIRCLE),ImageNet-Subset,53.5,0.4,39.7,0.3

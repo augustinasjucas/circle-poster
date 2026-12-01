@@ -1,0 +1,40 @@
+{
+  "extractor": {
+    "retained_cells": 414,
+    "geometry": "Identical to source for every retained cell, including connector points.",
+    "font_sizes_alignment_shapes": "Identical to source.",
+    "omitted_annotations_or_redundant_inset": [
+      "l6394ajTKWHH6tfRQTn1-803",
+      "l6394ajTKWHH6tfRQTn1-804",
+      "l6394ajTKWHH6tfRQTn1-805",
+      "l6394ajTKWHH6tfRQTn1-806",
+      "l6394ajTKWHH6tfRQTn1-807",
+      "l6394ajTKWHH6tfRQTn1-808",
+      "l6394ajTKWHH6tfRQTn1-809",
+      "l6394ajTKWHH6tfRQTn1-810"
+    ],
+    "score_label_padding": null,
+    "semantic_changes": []
+  },
+  "ensembling": {
+    "retained_cells": 95,
+    "geometry": "Identical to source for every retained cell, including connector points.",
+    "font_sizes_alignment_shapes": "Identical to source; numeric score cells have spacingLeft=2 instead of -2, explicitly requested by the author.",
+    "omitted_annotations_or_redundant_inset": [
+      "K_Q5FDf617lTkqR9nUlO-4529",
+      "K_Q5FDf617lTkqR9nUlO-4526",
+      "K_Q5FDf617lTkqR9nUlO-4528",
+      "K_Q5FDf617lTkqR9nUlO-4515",
+      "K_Q5FDf617lTkqR9nUlO-4514"
+    ],
+    "score_label_padding": {
+      "cells": 12,
+      "spacingLeft_before": -2,
+      "spacingLeft_after": 2
+    },
+    "semantic_changes": [
+      "Percent signs removed from example class scores to match the public implementation.",
+      "Extractor labels use U+03D5 phi to match LaTeX phi, rather than the alternate U+03C6 form."
+    ]
+  }
+}

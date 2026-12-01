@@ -1,0 +1,60 @@
+{
+  "verified_on": "2026-12-01",
+  "note": "Primary publication pages verified. EFC++ uses the published 2026 IJCV version; the source paper cited its 2025 preprint. Bibliography changes do not alter benchmark results.",
+  "entries": [
+    {
+      "id": 1,
+      "method": "EFC++",
+      "author": "Magistri et al.",
+      "title": "EFC++: Elastic Feature Consolidation with Prototype Re-balancing for Cold Start Exemplar-free Incremental Learning",
+      "venue": "IJCV",
+      "year": 2026,
+      "url": "https://doi.org/10.1007/s11263-026-03018-4"
+    },
+    {
+      "id": 2,
+      "method": "AdaGauss",
+      "author": "Rype\\'s\\'c et al.",
+      "title": "Task-recency bias strikes back: Adapting covariances in Exemplar-Free Class Incremental Learning",
+      "venue": "NeurIPS",
+      "year": 2024,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/73ba81c7b25134a559c8a9c39ec1a4c3-Abstract-Conference.html"
+    },
+    {
+      "id": 3,
+      "method": "ACIL",
+      "author": "Zhuang et al.",
+      "title": "ACIL: Analytic Class-Incremental Learning with Absolute Memorization and Privacy Protection",
+      "venue": "NeurIPS",
+      "year": 2022,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/4b74a42fc81fc7ee252f6bcb6e26c8be-Abstract-Conference.html"
+    },
+    {
+      "id": 4,
+      "method": "FeCAM",
+      "author": "Goswami et al.",
+      "title": "FeCAM: Exploiting the Heterogeneity of Class Distributions in Exemplar-Free Continual Learning",
+      "venue": "NeurIPS",
+      "year": 2023,
+      "url": "https://papers.neurips.cc/paper_files/paper/2023/hash/15294ba2dcfb4521274f7aa1c26f4dd4-Abstract-Conference.html"
+    },
+    {
+      "id": 5,
+      "method": "BiRC2D",
+      "author": "Nakanishi \\& Tokunaga",
+      "title": "Bidirectional 2D reservoir computing for image anomaly detection without any training",
+      "venue": "NOLTA, IEICE",
+      "year": 2024,
+      "url": "https://doi.org/10.1587/nolta.15.838"
+    },
+    {
+      "id": 6,
+      "method": "Streaming LDA",
+      "author": "Hayes \\& Kanan",
+      "title": "Lifelong Machine Learning With Deep Streaming Linear Discriminant Analysis",
+      "venue": "CVPR Workshops",
+      "year": 2020,
+      "url": "https://openaccess.thecvf.com/content_CVPRW_2020/html/w15/Hayes_Lifelong_Machine_Learning_With_Deep_Streaming_Linear_Discriminant_Analysis_CVPRW_2020_paper.html"
+    }
+  ]
+}

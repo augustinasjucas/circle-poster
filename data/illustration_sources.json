@@ -1,0 +1,44 @@
+{
+  "purpose": "Illustrative class examples, not benchmark images or reported experimental samples.",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "presentation": "Original downloaded files retained. Clipping is applied only inside the LaTeX layout; labels are native poster text.",
+  "images": [
+    {
+      "class": "Cats",
+      "task": 1,
+      "file": "assets/examples/cats.jpg",
+      "source": "https://www.pexels.com/photo/45201/",
+      "pexels_id": "45201",
+      "download": "https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg?w=600",
+      "sha256": "a5149348d4bcabbbc550048923a39917cd8b02268d10cd11037160d755db3eae"
+    },
+    {
+      "class": "Dogs",
+      "task": 1,
+      "file": "assets/examples/dogs.jpg",
+      "source": "https://www.pexels.com/photo/two-yellow-labrador-retriever-puppies-1108099/",
+      "pexels_id": "1108099",
+      "download": "https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?w=600",
+      "sha256": "7ec327716ce97e2ce243117dc5430c7e8f012b3abeb1a4137dfbee2f6695a9f2"
+    },
+    {
+      "class": "Birds",
+      "task": 2,
+      "file": "assets/examples/birds.jpg",
+      "source": "https://www.pexels.com/photo/326900/",
+      "pexels_id": "326900",
+      "download": "https://images.pexels.com/photos/326900/pexels-photo-326900.jpeg?w=600",
+      "sha256": "bb6cb3974480e43569cfc32b976e8fecd14ddf99fd5fa276d9afe4379fd5d59e"
+    },
+    {
+      "class": "Cars",
+      "task": 2,
+      "file": "assets/examples/cars.jpg",
+      "source": "https://www.pexels.com/photo/blue-bmw-sedan-near-green-lawn-grass-170811/",
+      "pexels_id": "170811",
+      "download": "https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?w=600",
+      "sha256": "b9a25c288a63c69877cfcc23aeeb86f740cd42470de8fa4ad2bdc91bca2f21e3"
+    }
+  ]
+}

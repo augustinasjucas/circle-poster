@@ -1,0 +1,4 @@
+dataset,circle_minutes,circle_std,competitor,competitor_minutes,competitor_std,trained_method,trained_minutes,trained_std
+CIFAR-100,2.04,0.03,ACIL,9.27,0.05,EFC++,98.39,2.66
+TinyImageNet,11.51,0.23,FeCAM,26.11,0.37,AdaGauss,200.17,1.57
+ImageNet-Subset,39.22,0.17,ACIL,87.26,0.43,EFC++,390.31,6.44

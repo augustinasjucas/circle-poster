@@ -1,0 +1,26 @@
+{
+  "source": "assets/original/arxiv_2606.27095v2.pdf",
+  "extractor": {
+    "table": 3,
+    "rows": 21,
+    "protocol": "Frozen extractor alternatives with SLDA; ensemble and extractor-specific settings tuned per variant."
+  },
+  "head": {
+    "table": 6,
+    "rows": 21,
+    "protocol": "BiRC2D with analytic-head alternatives; variant-specific settings tuned."
+  },
+  "grouping": {
+    "figure": 2,
+    "rows": 3,
+    "protocol": "CIFAR-100, T=20, same total budget mk=16 reservoir instances."
+  },
+  "metric": "Mean incremental accuracy (%)",
+  "seeds": 5,
+  "uncertainty": "Sample standard deviation",
+  "datasets": [
+    "CIFAR-100",
+    "TinyImageNet",
+    "ImageNet-Subset"
+  ]
+}

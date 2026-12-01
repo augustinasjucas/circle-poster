@@ -1,0 +1,17 @@
+{
+  "CIFAR-100": {
+    "circle": 57.22,
+    "strongest_baseline": 28.7,
+    "difference_pp": 28.52
+  },
+  "TinyImageNet": {
+    "circle": 42.17,
+    "strongest_baseline": 25.17,
+    "difference_pp": 17.0
+  },
+  "ImageNet-Subset": {
+    "circle": 54.71,
+    "strongest_baseline": 28.47,
+    "difference_pp": 26.24
+  }
+}

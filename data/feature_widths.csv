@@ -1,0 +1,14 @@
+method,feature_width,original_width,mean_accuracy,std_accuracy,final_accuracy,final_std
+EFC++,64,false,43.8,0.3,30.2,0.1
+EFC++,128,false,48.7,0.2,35.0,0.3
+EFC++,256,false,52.4,0.4,38.8,0.0
+EFC++,512,true,55.6,0.5,41.9,0.4
+EFC++,750,false,56.0,0.2,42.0,0.3
+EFC++,1024,false,56.3,0.5,41.6,0.5
+EFC++,1536,false,55.5,0.3,40.8,0.6
+AdaGauss,16,false,36.7,0.1,21.8,0.3
+AdaGauss,32,false,49.5,0.6,33.3,0.8
+AdaGauss,64,true,56.1,0.6,40.5,0.6
+AdaGauss,128,false,57.3,0.5,40.4,0.2
+AdaGauss,256,false,52.0,0.6,33.9,0.5
+AdaGauss,512,false,31.9,0.5,19.6,0.5

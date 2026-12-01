@@ -1,0 +1,155 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=140cm,paperheight=90cm,margin=0cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,graphicx,booktabs,array,tikz}
+\usetikzlibrary{calc,arrows.meta,patterns}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={CIRCLE: Data-Free Reservoir Features for Efficient Long-Horizon Cold-Start Continual Learning},pdfauthor={Augustinas Jucas and Yangchen Pan},pdfsubject={NeurIPS 2026 main-conference poster, 140 x 90 cm}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{26323D}
+\definecolor{teal}{HTML}{007F7A}
+\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{canvas}{HTML}{F7F8F8}
+\definecolor{rulegray}{HTML}{D8DFE2}
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont\spaceskip=0pt\xspaceskip=0pt}
+\newcommand{\pcite}[1]{\hyperlink{ref:#1}{[#1]}}
+\newcommand{\sectitle}[2]{{\color{ink}\fs{25}{30}\bfseries #1\hspace{.45cm}}{\color{ink}\fs{38}{44}\bfseries #2}}
+\tikzset{box/.style={draw=teal!65,fill=mist,line width=1.2pt,rounded corners=.16cm,align=center,inner sep=.2cm,text=ink,font=\fontsize{25}{30}\selectfont},arr/.style={-{Stealth[length=11pt,width=9pt]},draw=ink,line width=1.5pt},panel/.style={fill=white,draw=rulegray,line width=1pt,rounded corners=.25cm}}
+
+% All coordinates are centimetres. Retained draw.io geometry is unchanged.
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm]
+\begin{scope}[shift={(current page.south west)}]
+\fill[canvas] (0,0) rectangle (140,90);
+\fill[ink] (0,81.2) rectangle (140,90);
+\fill[teal] (0,80.9) rectangle (140,81.2);
+\node[anchor=north west,inner sep=0pt,text=white] at (2.5,88.3) {\resizebox{134cm}{!}{\fs{94}{102}\bfseries Data-Free Reservoir Features for Efficient Long-Horizon Cold-Start Continual Learning}};
+\node[anchor=north west,inner sep=0pt,text=white] at (2.6,84.2) {{\fs{35}{42}\bfseries Augustinas Ju\v{c}as}\hspace{1.0cm}{\fs{27}{33}University of Oxford}};
+\node[anchor=north west,inner sep=0pt,text=white] at (67,84.2) {{\fs{35}{42}\bfseries Yangchen Pan\textsuperscript{*}}\hspace{1.0cm}{\fs{27}{33}City University of Hong Kong}};
+\node[anchor=north west,inner sep=0pt,text=white] at (2.6,82.5) {\fs{26}{31}\href{mailto:augustinas.jucas@st-hildas.ox.ac.uk}{augustinas.jucas@st-hildas.ox.ac.uk}};
+\node[anchor=north west,inner sep=0pt,text=white] at (67,82.5) {\fs{26}{31}\href{mailto:yangchen.pan@cityu.edu.hk}{yangchen.pan@cityu.edu.hk}};
+\node[anchor=north east,inner sep=0pt,text=white] at (137.4,82.5) {\fs{26}{31}\bfseries NeurIPS 2026};
+
+% Read down each column, then continue at the top of the next column.
+% Column 1: problem, then fixed feature extractor.
+\draw[panel] (2,53) rectangle (35,79.5);
+\node[anchor=north west,inner sep=0pt] at (3.5,78.3) {\sectitle{01}{Cold-start EFCIL}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (3.5,75.9) {\fs{26}{32}\textbf{Exemplar-free class-incremental learning:} learn disjoint class sets sequentially without storing or replaying past examples, and classify all classes seen so far.\par};
+\draw[fill=mist,draw=rulegray,rounded corners=.15cm] (3.5,66.2) rectangle (17,72.6);
+\draw[fill=mist,draw=rulegray,rounded corners=.15cm] (18.5,66.2) rectangle (33.5,72.6);
+\node[anchor=north,inner sep=0pt,text=ink] at (10.25,72.0) {\fs{27}{33}\bfseries Task 1};
+\node[anchor=north,inner sep=0pt,text=ink] at (26,72.0) {\fs{27}{33}\bfseries Task 2};
+\begin{scope}[shift={(7,69.55)}]
+ \clip (-3,-1.65) rectangle (3,1.65);
+ \node[inner sep=0pt] at (0,-1.05) {\includegraphics[width=6cm]{assets/examples/cats.jpg}};
+\end{scope}
+\begin{scope}[shift={(13.5,69.55)}]
+ \clip (-3,-1.65) rectangle (3,1.65);
+ \node[inner sep=0pt] at (0,0) {\includegraphics[width=6cm]{assets/examples/dogs.jpg}};
+\end{scope}
+\begin{scope}[shift={(22.5,69.55)}]
+ \clip (-3,-1.65) rectangle (3,1.65);
+ \node[inner sep=0pt] at (0,-.1) {\includegraphics[width=6cm]{assets/examples/birds.jpg}};
+\end{scope}
+\begin{scope}[shift={(29.5,69.55)}]
+ \clip (-3,-1.65) rectangle (3,1.65);
+ \node[inner sep=0pt] at (0,0) {\includegraphics[width=6cm]{assets/examples/cars.jpg}};
+\end{scope}
+\foreach \x/\label in {7/Cats,13.5/Dogs,22.5/Birds,29.5/Cars} {
+ \draw[rulegray,line width=.8pt] (\x-3,67.9) rectangle (\x+3,71.2);
+ \node[anchor=north,inner sep=0pt,text=ink] at (\x,67.4) {\fs{25}{31}\bfseries\label};
+}
+\draw[arr] (17,69.55)--(18.5,69.55);
+\draw[fill=mist,draw=rulegray,rounded corners=.15cm] (3.5,63.9) rectangle (33.5,65.4);
+\draw[arr] (10.25,66.2)--(10.25,65.4);
+\draw[arr] (26,66.2)--(26,65.4);
+\node[inner sep=0pt,text=ink] at (18.5,64.65) {\fs{25}{31}\textbf{At test time: any class seen so far.} No task ID.};
+\node[anchor=north west,inner sep=0pt,text=ink] at (3.5,63.0) {\fs{26}{32}\bfseries Requirements for Cold-start EFCIL:};
+\node[anchor=north west,inner sep=0pt,text=ink] at (3.5,61.6) {\fs{24}{30}$\bullet$ No replay};
+\node[anchor=north west,inner sep=0pt,text=ink] at (12,61.6) {\fs{24}{30}$\bullet$ No pretraining};
+\node[anchor=north west,inner sep=0pt,text=ink] at (22.2,61.6) {\fs{24}{30}$\bullet$ No large first task};
+\node[anchor=north west,inner sep=0pt,text=ink] at (3.5,60.2) {\fs{28}{34}\bfseries Two existing method families};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (3.5,58.8) {\fs{26}{32}\textbf{Train throughout}\quad(EFC++\,\pcite{1}, AdaGauss\,\pcite{2})\par\vspace{.2cm}\fs{24}{30}They suffer from feature drift and can accumulate approximation errors.\par};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (3.5,55.8) {\fs{26}{32}\textbf{Freeze after task 1}\quad(ACIL\,\pcite{3}, FeCAM\,\pcite{4})\par\vspace{.2cm}\fs{24}{30}They learn a feature extractor biased on the first classes, limiting transfer to later tasks.\par};
+
+\draw[panel] (2,6) rectangle (35,51.5);
+\node[anchor=north west,inner sep=0pt] at (3.5,50.3) {\sectitle{02}{Feature extractor ($\phi_s$)}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (3.5,47.9) {\fs{26}{32}Based on BiRC2D\,\pcite{5}.\par};
+\node[anchor=north,inner sep=0pt] at (18.5,46.0) {\includegraphics[height=38.6cm]{assets/generated/extractor.pdf}};
+
+% Column 2: grouped model and its streaming head.
+\draw[panel] (36.5,32) rectangle (69.5,79.5);
+\node[anchor=north west,inner sep=0pt] at (38,78.3) {\sectitle{03}{Feature and head ensembling}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,75.9) {\fs{25}{31}Concatenate features within groups; average head scores.\par};
+\node[anchor=north,inner sep=0pt] at (53,74.2) {\includegraphics[height=37.0cm]{assets/generated/ensembling.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,36.2) {\fs{24}{30}Formally, $\hat y=\arg\max_c\,\frac1k\sum_{i=1}^{k}[h_i(z_i)]_c$, where $h_i$ is the $i$-th classification head and $z_i=\operatorname{concat}_{s\in G_i}\phi_s(x)$ is the concatenated feature vector for seed group $G_i$.\par};
+
+\draw[panel] (36.5,6) rectangle (69.5,30.5);
+\node[anchor=north west,inner sep=0pt] at (38,29.3) {\sectitle{04}{Classification head $h_i$}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,26.9) {\fs{28}{35}Each group feeds a streaming LDA head $h_i$\,\pcite{6} with input $z_i$.\par};
+\node[anchor=north west,inner sep=0pt,text=ink] at (38,24.9) {\fs{30}{36}\bfseries Update three running statistics};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,23.3) {\fs{28}{35}Initialize class counts $n_{i,c}$, feature sums $T_{i,c}$ and second moments $M_i$ to zero.\par};
+\node[anchor=north west,inner sep=0pt,text=ink] at (38,20.2) {\fs{28}{35}On observing $(z_i,y)$:};
+\node[anchor=north west,inner sep=0pt,text=ink] at (38,18.6) {\fs{32}{39}$n_{i,y}\leftarrow n_{i,y}+1,\quad T_{i,y}\leftarrow T_{i,y}+z_i$};
+\node[anchor=north west,inner sep=0pt,text=ink] at (38,16.9) {\fs{32}{39}$M_i\leftarrow M_i+z_i z_i^\top$};
+\draw[rulegray,line width=1pt] (38,15.5)--(68,15.5);
+\node[anchor=north west,inner sep=0pt,text=ink] at (38,14.5) {\fs{30}{36}\bfseries Predict class scores};
+\node[anchor=north west,inner sep=0pt,text=ink] at (38,12.7) {\fs{36}{44}$h_i(z_i)=W_i^\top z_i+b_i$};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,9.5) {\fs{28}{35}Class means and a shared covariance determine $W_i$ and $b_i$ in closed form from these statistics.\par};
+
+% Column 3: performance, efficiency and the width study.
+\draw[panel] (71,48) rectangle (104,79.5);
+\node[anchor=north west,inner sep=0pt] at (72.5,78.3) {\sectitle{05}{Longer horizons, larger gains}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (72.5,75.9) {\fs{25}{31}Gains are relative to the strongest baseline at $T=100$.\par};
+\node[anchor=north west,inner sep=0pt] at (72.5,73.6) {\includegraphics[width=30cm]{assets/generated/task_horizons.pdf}};
+
+\draw[panel] (71,26) rectangle (104,46.5);
+\node[anchor=north west,inner sep=0pt] at (72.5,45.3) {\sectitle{06}{Faster training}};
+\input{assets/generated/training_times.tex}
+
+\draw[panel] (71,6) rectangle (104,24.5);
+\node[anchor=north west,inner sep=0pt] at (72.5,23.3) {\sectitle{07}{Does width explain the gains?}};
+\node[anchor=north west,inner sep=0pt] at (72.5,19.0) {\includegraphics[width=30cm]{assets/generated/feature_widths.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (72.5,21.3) {\fs{19}{24}CIRCLE varies reservoirs per head ($d=1100m$, $k=8$). Baseline widths vary with other hyperparameters fixed.\par};
+
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (72.5,9.1) {\fs{24}{30}Existing methods gain little from increasing representation width, while CIRCLE benefits.\par};
+
+% Column 4: ablations, conclusions and a dedicated references panel.
+\draw[panel] (105.5,33) rectangle (138,79.5);
+\node[anchor=north west,inner sep=0pt] at (106.75,78.3) {\sectitle{08}{Ablations}};
+\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,76.1) {\fs{21}{27}Mean incremental accuracy (\%)};
+\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,74.4) {\fs{29}{35}\bfseries Spatial feature extractor};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,73.0) {\fs{23}{29}All extractors are untrained and use SLDA.\par};
+\input{assets/generated/extractor_ablation.tex}
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,60.8) {\fs{19}{24}Extractor-specific settings and ensemble sizes are tuned separately.\par};
+\draw[rulegray,line width=1pt] (106.75,59.7)--(136.75,59.7);
+\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,59.3) {\fs{29}{35}\bfseries Classification head};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,57.9) {\fs{23}{29}All heads use CIRCLE's modified BiRC2D\,\pcite{5} feature extractor.\par};
+\input{assets/generated/head_ablation.tex}
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,45.7) {\fs{19}{24}Head-specific settings and ensemble sizes are tuned separately.\par};
+\draw[rulegray,line width=1pt] (106.75,44.6)--(136.75,44.6);
+\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,44.2) {\fs{29}{35}\bfseries How to divide 16 reservoirs};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,42.7) {\fs{23}{29}The budget is fixed at 16 reservoirs: $m$ per head and $k$ heads, with $mk=16$.\par};
+\node[anchor=north,inner sep=0pt] at (121.75,41.2) {\includegraphics[width=25cm]{assets/generated/grouping_budget.pdf}};
+
+\draw[panel] (105.5,23) rectangle (138,31.5);
+\node[anchor=north west,inner sep=0pt] at (106.75,30.3) {\sectitle{09}{Conclusions}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,28.4) {\fs{24}{30}$\bullet$ Fixed features avoid representation drift and first-task bias.\par};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,26.9) {\fs{24}{30}$\bullet$ CIRCLE performs best at long horizons on all three benchmarks.\par};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,25.4) {\fs{24}{30}$\bullet$ Trained-backbone methods lead at short horizons.\par};
+
+\draw[panel] (105.5,6) rectangle (138,21.5);
+\node[anchor=north west,inner sep=0pt] at (106.75,20.3) {\sectitle{10}{References}};
+\input{references.tex}
+
+\draw[rulegray,line width=1.2pt] (2,4.7)--(138,4.7);
+\node[anchor=north west,inner sep=0pt,text=ink] at (2.5,3.9) {\fs{22}{28}Resources: Isambard-AI AIRR. Support: EPSRC New Investigator Award UKRI2775.};
+\node[anchor=north west,inner sep=0pt,text=ink] at (71,3.9) {\fs{22}{28}*Yangchen Pan: part of this work was conducted at the University of Oxford.};
+\end{scope}
+\end{tikzpicture}
+\end{document}

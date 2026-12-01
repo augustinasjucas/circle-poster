@@ -1,0 +1,15 @@
+{
+  "url": "https://arxiv.org/pdf/2606.27095v2",
+  "version": "v2, revised 22 November 2026",
+  "table": 9,
+  "section": "C.6",
+  "pdf_page": 24,
+  "pdf_sha256": "15c12c27ffdbb4f706318cc6348b7399881c0ae1f6d1141ef4b91c1c39fd230d",
+  "dataset": "CIFAR-100",
+  "tasks": 20,
+  "seeds": 3,
+  "metric": "Mean incremental accuracy (%)",
+  "protocol": "Other hyperparameters held fixed, not retuned per width; EFC++ final residual-stage channels changed; AdaGauss final bottleneck changed. Separate from five-seed main results.",
+  "interpretation": "Limited gains within the tested width ranges; not a dimension-matched comparison with CIRCLE.",
+  "rows": 13
+}

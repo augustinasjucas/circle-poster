@@ -1,0 +1,113 @@
+{
+  "pages": 1,
+  "dimensions_cm": [
+    140.0,
+    90.0
+  ],
+  "font_check": "All fonts embedded; TeX Gyre Termes X text and matching newtx math only.",
+  "text_bounds": "All extracted words within page.",
+  "references": "Six linked references; EFC++, AdaGauss, ACIL, FeCAM, BiRC2D and streaming LDA; primary publication metadata checked.",
+  "contacts": "Both verified contact emails present.",
+  "title": "Single line.",
+  "layout": "Four columns, read down then across; consecutive sections 01-10; unified ablations, conclusions, then references.",
+  "ensemble_inset": "Removed as requested; retained cells preserve original geometry. Formal prediction now defines each head and its concatenated group features.",
+  "task_examples": "Four verified photo assets; Cats/Dogs then Birds/Cars; testing over all seen classes.",
+  "latex_warnings": 0,
+  "retained_original_assets": "All six match their original SHA-256 hashes.",
+  "reading_order": {
+    "columns": [
+      [
+        "01",
+        "02"
+      ],
+      [
+        "03",
+        "04"
+      ],
+      [
+        "05",
+        "06",
+        "07"
+      ],
+      [
+        "08",
+        "09",
+        "10"
+      ]
+    ],
+    "section_number_positions_verified": true,
+    "navigation_labels_and_arrows": false,
+    "ablations_grouped": true,
+    "native_tables": [
+      "Spatial feature extractor",
+      "Classification head"
+    ],
+    "conclusions": "Fourth column, followed by References."
+  },
+  "component_evidence": {
+    "extractor_and_head_rows_verified": 42,
+    "fixed_budget_allocations_verified": 3,
+    "all_reported_variants_retained": true
+  },
+  "training_times": {
+    "source": "Updated paper, Table 2",
+    "candidate_times_verified_against_pdf": 18,
+    "comparison_rows": [
+      {
+        "dataset": "CIFAR-100",
+        "fastest_baseline": "ACIL",
+        "faster_trained_backbone": "EFC++",
+        "trained_speedup": 48.2
+      },
+      {
+        "dataset": "TinyImageNet",
+        "fastest_baseline": "FeCAM",
+        "faster_trained_backbone": "AdaGauss",
+        "trained_speedup": 17.4
+      },
+      {
+        "dataset": "ImageNet-Subset",
+        "fastest_baseline": "ACIL",
+        "faster_trained_backbone": "EFC++",
+        "trained_speedup": 10.0
+      }
+    ],
+    "presentation": "Horizontal bars on a shared minutes scale with numeric means and SDs."
+  },
+  "feature_widths": {
+    "source": "Updated paper, Appendix C.6, Table 9",
+    "rows_verified_against_pdf": 13,
+    "best_improvement_over_original_width_pp": {
+      "EFC++": 0.7,
+      "AdaGauss": 1.2
+    },
+    "fixed_other_hyperparameters": true,
+    "circle_curve": {
+      "points": 15,
+      "heads": 8,
+      "seeds": 5,
+      "width_mapping": "d=1100m",
+      "width_range": [
+        1100,
+        16500
+      ],
+      "source": "Figure 2 middle panel, vector-derived means"
+    }
+  },
+  "diagrams": {
+    "extractor": {
+      "checked_cells": 414,
+      "geometry_font_sizes_alignment": "Identical to original for all retained cells.",
+      "geometry_sha256": "79a45403e2d9c6efd6f483be4440357f28a51f781483f728970ce10db64afd39",
+      "horizontal_padding_each_side_cm": 3.342
+    },
+    "ensembling": {
+      "checked_cells": 95,
+      "geometry_font_sizes_alignment": "Identical to original; score-cell left inset deliberately adjusted from -2 to 2.",
+      "geometry_sha256": "7b9f3a6194ddf3ce20717c4c9c2e5b7c2cfa26f343f541623ac710e437c27f4a",
+      "horizontal_padding_each_side_cm": 0.876
+    }
+  },
+  "visual_review": "Whole-page and enlarged problem, model, head, accuracy, timing and feature-width crops inspected; score labels clear all bar borders.",
+  "pdf_sha256": "f8ce77aabe3f84f1dfcfc2be4310be429e6353f52e169337f894508267a85fea"
+}

@@ -1,0 +1,109 @@
+{
+  "paper_commit": "7bcd8bc52c892590845ef4829896df4e5813abd1",
+  "copied_assets": [
+    {
+      "original": "final_neurips/figures/architecture/Ensembling.pdf",
+      "poster_copy": "assets/original/ensembling.pdf",
+      "sha256": "99e1669807b33e763982aa5d09c004b174d8423390d310ef9756899b4f9b004a"
+    },
+    {
+      "original": "final_neurips/figures/architecture/Ours_Bidirectional.pdf",
+      "poster_copy": "assets/original/extractor.pdf",
+      "sha256": "6636c308c997627c8f4fc493ee01571912f13e2271674c167261eeba83bffd00"
+    },
+    {
+      "original": "final_neurips/figures/t100_incremental_accuracy_with_points_0p5linewidth.pdf",
+      "poster_copy": "assets/original/imagenet500_incremental.pdf",
+      "sha256": "63decf90d3c9216e05fadccc0bd3f6d584b141b4b960a0ff39bc1ff15128c5e2"
+    },
+    {
+      "original": "final_neurips/figures/t100_incremental_accuracy_task1_with_points.pdf",
+      "poster_copy": "assets/original/imagenet500_first_task.pdf",
+      "sha256": "a7454d34b731046c74488c4917d45acde702fde36d07d77884b6225596375b40"
+    },
+    {
+      "original": "Data_Free_Reservoir_Features_for_Efficient_Long_Horizon_Cold_Start_Continual_Learning__1_/figures/architecture/Ensembling.drawio",
+      "poster_copy": "assets/drawio/Ensembling.drawio",
+      "sha256": "ee6a04461c1e23c31d191b9c83debef25087396b3e83bda39078f3db40bf83fa"
+    },
+    {
+      "original": "MSc_Thesis/figures/architecture_drawio/Ours_Bidirectional.drawio",
+      "poster_copy": "assets/drawio/Ours_Bidirectional.drawio",
+      "sha256": "172be64f40039a643f826bd6acf111bcc04d0e90d1afa66acb38819f8206805b"
+    }
+  ],
+  "main_results": "Table 1, mean incremental accuracy and sample standard deviation, 5 seeds.",
+  "training_times": "Table 2, minutes, T=20, 3 seeds, single NVIDIA L40S.",
+  "stress_test": "Exact two active PDF panels from Figure 1; ImageNet-1k, T=500, 2 seeds. Historical source filenames include t100.",
+  "format_reference": "https://neurips.cc/Conferences/2026/PosterInstructions",
+  "format_cm": [
+    140,
+    90
+  ],
+  "poster_revision": {
+    "date": "2026-11-30",
+    "font": "TeX Gyre Termes X in all body, diagram, table and plot text; matching newtx math. Diagram fonts embedded through SVG/Chrome export.",
+    "palette": {
+      "accent": "#007F7A",
+      "text": "#26323D",
+      "baseline_grays": [
+        "#677582",
+        "#9DA7AF"
+      ]
+    },
+    "model_figures": "Restyled original draw.io cells, preserving geometry, connector points and font sizes. Five redundant extractor-inset cells omitted from ensemble; eight thesis-only references omitted from extractor. Requested exception: twelve score cells have left text inset changed from -2 to 2. The six extractor labels in the ensembling diagram use U+03D5 phi to match the LaTeX phi glyph; all cell geometry and sizing remain unchanged.",
+    "head_equations": "Simplified to three additive running-statistic updates and the linear score equation. Detailed covariance, priors and parameter derivation omitted for poster readability; weights and bias explained in prose.",
+    "stress_test": "Removed from the poster. Original panels retained for reference.",
+    "qr_code": "Removed along with the code-promotional block.",
+    "generated_plots": [
+      "assets/generated/task_horizons.pdf",
+      "assets/generated/training_times.tex",
+      "assets/generated/extractor.pdf",
+      "assets/generated/ensembling.pdf",
+      "assets/generated/feature_widths.pdf",
+      "assets/generated/extractor_ablation.tex",
+      "assets/generated/head_ablation.tex",
+      "assets/generated/grouping_budget.pdf"
+    ],
+    "diagram_equivalence": "data/diagram_equivalence.json",
+    "ensemble_verification": {
+      "implementation_commit": "c0518b85a22ec0cdab14f6cda94ebe4399b8547b",
+      "operation": "Mean of raw SLDA class scores, then argmax; no softmax and no parameter averaging.",
+      "learner_source": "https://github.com/augustinasjucas/circle/blob/c0518b85a22ec0cdab14f6cda94ebe4399b8547b/continual/learners/reservoir_learner.py#L160-L170",
+      "head_source": "https://github.com/augustinasjucas/circle/blob/c0518b85a22ec0cdab14f6cda94ebe4399b8547b/continual/learners/classification_heads/prototype.py#L208-L232",
+      "paper_discrepancy": "Published paper describes probability averaging. Poster follows current public code. Paper and code not edited."
+    },
+    "contacts": {
+      "augustinas.jucas@st-hildas.ox.ac.uk": "https://arxiv.org/html/2606.27095v2",
+      "yangchen.pan@cityu.edu.hk": "https://www.ds.cityu.edu.hk/people/academic-staff/professor-yangchen-pan"
+    },
+    "layout_revision": {
+      "title": "Full paper title on one line; shorter header.",
+      "problem_setting": "Explicit exemplar-free definition; two sequential disjoint class sets with captioned photos; test over all seen classes without task identity. Three cold-start requirements listed under a dedicated heading. Method-family limitations expressed in full sentences. Method-family descriptions use the author-requested suffer from and feature extractor biased on the first classes wording.",
+      "extractor_identity": "Panel 02: Feature extractor (phi_s), with numeric attribution Based on BiRC2D [5]. Full source details are in References. Original portrait diagram retained.",
+      "head_story": "Compact statistics, three additive updates and linear prediction; no detailed covariance/weight derivation.",
+      "properties": "Joint-LDA summary and 500-task aside remain removed. Conclusions cover fixed features, measured long-horizon performance, and trained-backbone methods leading at short horizons. Unsupported inference-cost claim removed.",
+      "slogan_banner": "Removed.",
+      "tiling": "Four columns read top to bottom, then left to right; consecutive sections 01-10. Last column: unified ablations, conclusions, dedicated References panel. Other columns retained.",
+      "head_panel_width_cm": {
+        "previous": 104.5,
+        "current": 33
+      },
+      "results_panel_width_cm": {
+        "previous": 70,
+        "current": 32.5
+      },
+      "ensemble": "Prediction introduced with Formally; h_i is the i-th classification head; z_i = concat_{s in G_i} phi_s(x) concatenates features in group G_i. Diagram shifted up 0.5 cm without resizing or editing geometry. All twelve numeric score labels retain the requested inset fix. Formal prediction and definitions form one continuous left-aligned 24/30 pt sentence with natural line wrapping, no forced break before where, and no separate equation line.",
+      "added_evidence": "All 42 extractor/head dataset results from Tables 3/6 plus the three fixed-budget allocations in Figure 2. All reported variants retained; means and sample SD over five seeds.",
+      "reading_order": "01 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07 -> 08 -> 09 -> 10; conveyed by layout and numbering.",
+      "ablations_grouping": "One section 08 with subheadings Spatial feature extractor, Classification head, How to divide 16 reservoirs. The fixed-budget sentence states m reservoirs per head, k heads, mk=16, before the plot; takeaway is qualified to this budget."
+    },
+    "illustrative_images": "data/illustration_sources.json",
+    "feature_dimensionality": "Baseline: data/feature_widths_source.json, 13 Table 9 settings, three seeds. CIRCLE: data/circle_feature_widths_source.json, 15 Figure 2 points at fixed k=8, five seeds, converted to d=1100m. Mean curve recovered from original vector PDF. Caption distinguishes protocols. Takeaway: Existing methods gain little from increasing representation width, while CIRCLE benefits; qualification preserves observed small baseline improvements. Protocol note moved above plot.",
+    "training_comparisons": "Restored horizontal training-time bars on one shared minutes scale: CIRCLE, fastest reported baseline and faster EFC++/AdaGauss for each dataset. Numeric means and SDs; no speedup/family tags or protocol footer.",
+    "component_ablations": "Native LaTeX tables for all seven extractor and seven head variants across three datasets; all 42 mean/SD values retained, CIRCLE rows bold. Source: data/component_ablations_source.json. Both native tables use the single-line abbreviation ImgNet-Subset; underlying dataset identifiers and all values are unchanged.",
+    "editorial_cleanup": "Removed navigation text/arrows, repeated numerical takeaways, protocol strings and redundant figure captions. Retained definitions, attribution and controls needed for interpreting comparisons. Text-width nodes explicitly end paragraphs with active font/leading and use ragged-right alignment.",
+    "mixed_presentation": "Training times and fixed-budget grouping restored to figures. Spatial feature extractor and classification head are native LaTeX tables; horizon and width trends remain plots.",
+    "citations": "Six linked numbered references in dedicated panel 10 below Conclusions; references.tex contains full linked titles. Primary publication metadata in data/references.json, verified 2026-12-01. EFC++ IJCV 2026 publication replaces its 2025 preprint citation; experimental data unchanged."
+  }
+}

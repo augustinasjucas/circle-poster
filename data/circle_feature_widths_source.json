@@ -1,0 +1,98 @@
+{
+  "source_pdf": "assets/original/circle_feature_ensemble.pdf",
+  "source_sha256": "f3cb82c0231976f7516312cdd0bbcd2d6ffca585d00324d1ed63b59f7b3ecba4",
+  "paper_url": "https://arxiv.org/pdf/2606.27095v2",
+  "figure": "Figure 2, middle panel (feature-ensembling sweep)",
+  "dataset": "CIFAR-100",
+  "tasks": 20,
+  "prediction_heads": 8,
+  "seeds": 5,
+  "metric": "Mean incremental accuracy (%)",
+  "points": 15,
+  "feature_ensemble_range": [
+    1,
+    15
+  ],
+  "feature_width_range": [
+    1100,
+    16500
+  ],
+  "width_mapping": "d = m * d_r; d_r = 1100, the published CIFAR-100 T=20 default; k=8 remains fixed.",
+  "mapping_basis": "Section 4.3 states non-ablated components use the default CIRCLE configuration; Appendix D.2 gives reservoir output dimension 1100 and k=8.",
+  "extraction": "Mean-line vector coordinates extracted with PyMuPDF; calibrated to the four printed y-axis grid lines. Derived means rounded to 4 decimals; no raw seed values inferred.",
+  "uncertainty": "CIRCLE plotted as mean line only; original shaded band not reinterpreted as seed-level data. Baseline Table 9 error bars remain sample SD.",
+  "pdf_y_grid": {
+    "40": 82.90634155273438,
+    "45": 61.217628479003906,
+    "50": 39.52891540527344,
+    "55": 17.840194702148438
+  },
+  "pdf_mean_line_xy": [
+    [
+      29.92123031616211,
+      44.40757369995117
+    ],
+    [
+      37.190486907958984,
+      32.13030242919922
+    ],
+    [
+      44.45974349975586,
+      26.28685760498047
+    ],
+    [
+      51.729000091552734,
+      21.70209503173828
+    ],
+    [
+      58.99825668334961,
+      18.653175354003906
+    ],
+    [
+      66.26751708984375,
+      17.001914978027344
+    ],
+    [
+      73.53677368164062,
+      15.311607360839844
+    ],
+    [
+      80.8060302734375,
+      13.894584655761719
+    ],
+    [
+      88.07528686523438,
+      13.058326721191406
+    ],
+    [
+      95.34454345703125,
+      12.265632629394531
+    ],
+    [
+      102.61380004882812,
+      11.408958435058594
+    ],
+    [
+      109.883056640625,
+      11.168548583984375
+    ],
+    [
+      117.15231323242188,
+      11.662025451660156
+    ],
+    [
+      124.42156982421875,
+      10.834480285644531
+    ],
+    [
+      131.69082641601562,
+      10.411231994628906
+    ]
+  ],
+  "comparison": "Different mechanisms for changing width: reservoir concatenation for CIRCLE, final-stage width for EFC++, bottleneck width for AdaGauss. This is not an equal-width or equal-budget experiment.",
+  "arxiv_figure_crosscheck": {
+    "pdf_page": 10,
+    "vector_points": 15,
+    "maximum_affine_coordinate_error_pt": 4.755649683829688e-06
+  }
+}

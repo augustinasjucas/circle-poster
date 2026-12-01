@@ -49,7 +49,7 @@ this document as context rather than a reason to undo later user-approved change
 ## Exact wording recently approved
 
 - Train throughout: “They suffer from feature drift and can accumulate approximation errors.”
-- Freeze after task 1: “Their feature extractor is biased toward the first classes,
+- Freeze after first task: “Their feature extractor is biased toward the first classes,
   limiting transfer to later tasks.”
 - Ensemble subtitle: “Concatenate features within groups, average head scores.”
 - First conclusion: “CIRCLE demonstrates a data-free approach to cold-start EFCIL that avoids first-task feature bias and representation drift.”

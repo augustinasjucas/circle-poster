@@ -48,6 +48,11 @@ assert r'\fs{24}{30}' in formal_lines[0] and r'\\' not in formal_lines[0]
 assert 'Formally, $' in formal_lines[0]
 assert 'inference cost' not in flat_text.lower()
 assert r"All heads use CIRCLE's modified BiRC2D\,\pcite{5} feature extractor." in tex
+assert ';' not in flat_text
+assert 'Concatenate features within groups, average head scores.' in flat_text
+assert 'CIRCLE combines data-free BiRC2D ensembles with closed-form SLDA heads.' in flat_text
+assert 'CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.' in flat_text
+assert 'Fixed features avoid representation drift and first-task bias.' not in flat_text
 assert 'Trained-backbone methods lead at short horizons.' in flat_text
 assert 'Formally,' in flat_text
 assert r'z_i=\operatorname{concat}_{s\in G_i}\phi_s(x)' in tex

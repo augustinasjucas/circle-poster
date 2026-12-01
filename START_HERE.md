@@ -3,6 +3,9 @@
 This is the complete editable poster project, ready to continue in a new chat.
 Read this file, inspect `poster_preview.png`, and use `poster.tex` as the layout source.
 `README.md` contains detailed methods, provenance and regeneration notes.
+The requested poster edits are complete at this handoff. Continue from the user's next
+instruction. Use the current source files and CSVs as the source of truth, and treat
+this document as context rather than a reason to undo later user-approved changes.
 
 ## Current state
 
@@ -11,7 +14,7 @@ Read this file, inspect `poster_preview.png`, and use `poster.tex` as the layout
 - Full title is on one line. Four columns read **down, then across**, sections 01-10.
 - 01: Cold-start EFCIL definition, photo task examples, requirements and method families.
 - 02: Feature extractor (phi_s), attributed as “Based on BiRC2D [5]”. Use numeric
-  citation style consistently; do not combine author-year and bracketed citations.
+  citation style consistently. Do not combine author-year and bracketed citations.
 - 03-04: Original ensembling diagram, then a compact streaming LDA classification head.
   Its six feature extractors use phi_1 through phi_6 in the same glyph form as LaTeX
   phi_s (Unicode U+03D5 in the draw.io HTML labels). Do not substitute psi or U+03C6.
@@ -22,21 +25,40 @@ Read this file, inspect `poster_preview.png`, and use `poster.tex` as the layout
 - 05-07: Horizon accuracy curves, training-time bars, and width study including CIRCLE.
   Width takeaway: “Existing methods gain little from increasing representation width,
   while CIRCLE benefits.” The protocol note sits above the plot.
-- 08: **Latest requested change:** extractor and head ablations are native LaTeX tables.
+- 08: Extractor and head ablations are native LaTeX tables.
   Each retains all seven variants across three datasets, means and uncertainties,
   matching dataset columns and bold CIRCLE rows. Both use “ImgNet-Subset” to keep
   all dataset headers on one line. The 16-reservoir allocation is a plot.
-  Training times were also restored to a plot; do not accidentally revert these choices.
-- 09: Three concise conclusions. Both verified author emails appear in the header.
+  Training times were also restored to a plot. Do not accidentally revert these choices.
+  The head ablation heading is **Classification head**. Its control sentence is
+  “All heads use CIRCLE's modified BiRC2D [5] feature extractor.”
+- 09: Three concise conclusions cover the method contribution, measured results and
+  short-horizon limitation. The first point explicitly combines data-free BiRC2D
+  ensembles with closed-form SLDA heads. Do not attribute the full behavior to
+  fixed features alone. Both verified author emails appear in the header.
 - Six numbered citations link to dedicated panel 10 below Conclusions: EFC++, AdaGauss,
   ACIL, FeCAM, BiRC2D and streaming LDA. EFC++ cites the published IJCV 2026 version.
-  The last column is 08 Ablations, 09 Conclusions, 10 References. Preserve the citations; `references.tex` and `data/references.json` hold their details.
+  The last column is 08 Ablations, 09 Conclusions, 10 References. Preserve the citations. `references.tex` and `data/references.json` hold their details.
 - Latest PDF passed `scripts/validate_poster.py` and visual inspection.
   The report is included as `reports/validation.json`.
 
+## Exact wording recently approved
+
+- Train throughout: “They suffer from feature drift and can accumulate approximation errors.”
+- Freeze after task 1: “They learn a feature extractor biased on the first classes,
+  limiting transfer to later tasks.”
+- Ensemble subtitle: “Concatenate features within groups, average head scores.”
+- First conclusion: “CIRCLE combines data-free BiRC2D ensembles with closed-form SLDA heads.”
+- Second conclusion: “CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.”
+- Third conclusion: “Trained-backbone methods lead at short horizons.”
+- Use “Based on BiRC2D [5]” and the numbered citations, not mixed author-year/[number] style.
+
 ## Author preferences to preserve
 
-- Keep content concise. Every sentence should earn its space; avoid redundant captions,
+- Do not use semicolons in the poster prose.
+- Keep the three conclusions in one flowing text node with paragraph spacing, so
+  longer bullets wrap without overlapping the next bullet.
+- Keep content concise. Every sentence should earn its space. Avoid redundant captions,
   protocol footers, speedup tags, navigation labels/arrows and decorative callouts.
 - Uniform Times-family text and matching math everywhere: newtxtext/newtxmath,
   TeX Gyre Termes X. Dark text with restrained teal/neutral graphics.
@@ -45,25 +67,28 @@ Read this file, inspect `poster_preview.png`, and use `poster.tex` as the layout
   connector routes, font sizes and alignment are checked against the originals.
 - The extractor inset in the ensemble is intentionally removed. The 12 score labels
   have a deliberate left-inset adjustment from -2 to 2 so they clear bar borders.
-- Keep the classifier explanation compact; do not restore full LDA derivations.
+- Keep the classifier explanation compact. Do not restore full LDA derivations.
 - Do not claim inference-cost results: the poster does not measure or show them.
   The third conclusion is “Trained-backbone methods lead at short horizons.”
 - Keep photo task examples and test over all seen classes without task identity.
 - No QR/code-promotion block, 500-task panel or separate joint-LDA property box.
 - Preserve generous line spacing. Text-width TikZ nodes must end with `\par` INSIDE
-  their font scope and use `align=left`; otherwise wrapped lines become cramped.
+  their font scope and use `align=left`. Otherwise wrapped lines become cramped.
 - Use the included CSVs and paper PDF for values, never invent results.
 
 ## Scientific detail that matters
 
 The paper says probability averaging, but the checked public implementation averages
-**raw SLDA class scores**, then takes argmax; it does not average head parameters.
+**raw SLDA class scores**, then takes argmax. It does not average head parameters.
 The poster follows the implementation at commit
-`c0518b85a22ec0cdab14f6cda94ebe4399b8547b`; see README for source links.
+`c0518b85a22ec0cdab14f6cda94ebe4399b8547b`. See README for source links.
 The updated paper is `assets/original/arxiv_2606.27095v2.pdf`.
 The CIRCLE width curve comes from Figure 2 at k=8, with d=1100m (five seeds).
 The baseline width sweeps are Table 9 (three seeds, other hyperparameters fixed).
 Do not describe these as a dimension-matched or equal-budget comparison.
+The task-example photos are Pexels stock images under the Pexels License, used only
+as illustrations. Source URLs, licence link and file hashes are in
+`data/illustration_sources.json`. These are not benchmark samples or public-domain claims.
 
 ## Editing and building
 
@@ -71,7 +96,7 @@ Do not describe these as a dimension-matched or equal-budget comparison.
 - `scripts/make_figures.py`: result plots, native training bars and ablation tables.
 - `assets/generated/`: all ready-to-use assets, included so diagram tools/Python are
   unnecessary for layout-only edits. Edit the generator as well when changing its output.
-- `assets/drawio/poster/`: editable restyled diagrams; originals are one directory up.
+- `assets/drawio/poster/`: editable restyled diagrams. Originals are one directory up.
 - `data/`: CSV values, source metadata, hashes and diagram-equivalence report.
 - `requirements.txt`: Python plotting dependency. Optional curve re-extraction needs PyMuPDF.
 
@@ -89,12 +114,25 @@ python3 scripts/validate_poster.py
 For data/plot changes: create a Python venv, install `requirements.txt`, then run
 `make figures` and the compilation commands above. Poppler provides pdftoppm,
 pdftotext and pdffonts. Overleaf can compile `poster.tex` with pdfLaTeX directly.
-Diagram re-export additionally needs draw.io Desktop, Chrome and the matching fonts;
-see README for `DRAWIO`/`CHROME` overrides. Existing model PDFs already embed fonts.
+Diagram re-export additionally needs draw.io Desktop, Chrome and the matching fonts.
+See README for `DRAWIO`/`CHROME` overrides. Existing model PDFs already embed fonts.
+`make diagrams` first regenerates the edited draw.io copies from the originals using
+`scripts/restyle_diagrams.py`. Put persistent diagram edits in that script too, or
+regeneration will overwrite manual edits to `assets/drawio/poster/`.
+For an export-only change to the existing ensemble source, run:
+
+```bash
+python3 scripts/export_diagrams.py ensembling
+```
+
+The export script accepts `extractor`, `ensembling`, or both (both are the default).
+It defaults to macOS Chrome. Set `CHROME` to the local executable on other systems.
+The validator includes assertions for approved wording. Update those when the user
+changes wording. Retain the scientific-data, font, page-bound and diagram-geometry checks.
 
 Render and inspect the full poster and enlarged changed panels after every revision.
-If the runtime cannot build or render, state that limitation and return edited sources;
-do not claim a verified PDF. Return both the updated PDF and updated project ZIP when possible.
+If the runtime cannot build or render, state that limitation and return edited sources.
+Do not claim a verified PDF. Return both the updated PDF and updated project ZIP when possible.
 
 ## Suggested first message in the new chat
 

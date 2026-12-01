@@ -85,7 +85,7 @@
 % Column 2: grouped model and its streaming head.
 \draw[panel] (36.5,32) rectangle (69.5,79.5);
 \node[anchor=north west,inner sep=0pt] at (38,78.3) {\sectitle{03}{Feature and head ensembling}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,75.9) {\fs{25}{31}Concatenate features within groups; average head scores.\par};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,75.9) {\fs{25}{31}\textbf{Concatenate features within groups, average head scores.}\par};
 \node[anchor=north,inner sep=0pt] at (53,74.2) {\includegraphics[height=37.0cm]{assets/generated/ensembling.pdf}};
 \node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,36.2) {\fs{24}{30}Formally, $\hat y=\arg\max_c\,\frac1k\sum_{i=1}^{k}[h_i(z_i)]_c$, where $h_i$ is the $i$-th classification head and $z_i=\operatorname{concat}_{s\in G_i}\phi_s(x)$ is the concatenated feature vector for seed group $G_i$.\par};
 
@@ -139,9 +139,7 @@
 
 \draw[panel] (105.5,23) rectangle (138,31.5);
 \node[anchor=north west,inner sep=0pt] at (106.75,30.3) {\sectitle{09}{Conclusions}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,28.4) {\fs{24}{30}$\bullet$ Fixed features avoid representation drift and first-task bias.\par};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,26.9) {\fs{24}{30}$\bullet$ CIRCLE performs best at long horizons on all three benchmarks.\par};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,25.4) {\fs{24}{30}$\bullet$ Trained-backbone methods lead at short horizons.\par};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,28.4) {\fs{24}{30}\setlength{\parskip}{.35cm}\hangindent=.7cm\hangafter=1 $\bullet$ CIRCLE combines data-free BiRC2D ensembles with closed-form SLDA heads.\par\hangindent=.7cm\hangafter=1 $\bullet$ CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.\par\hangindent=.7cm\hangafter=1 $\bullet$ Trained-backbone methods lead at short horizons.\par};
 
 \draw[panel] (105.5,6) rectangle (138,21.5);
 \node[anchor=north west,inner sep=0pt] at (106.75,20.3) {\sectitle{10}{References}};

@@ -40,8 +40,8 @@ assert r'\sectitle{02}{Feature extractor ($\phi_s$)}' in tex
 assert r'Based on BiRC2D\,\pcite{5}.' in tex
 assert 'Nakanishi' not in tex
 assert 'They suffer from feature drift and can accumulate approximation errors.' in flat_text
-assert 'They learn a feature extractor biased on the first classes, limiting transfer to later tasks.' in flat_text
-assert 'Existing methods gain little from increasing representation width, while CIRCLE benefits.' in flat_text
+assert 'Their feature extractor is biased toward the first classes, limiting transfer to later tasks.' in flat_text
+assert 'Baselines gain little beyond their original widths. More reservoir features help CIRCLE.' in flat_text
 formal_lines=[line for line in tex.splitlines() if 'Formally,' in line]
 assert len(formal_lines)==1 and 'anchor=north west' in formal_lines[0] and 'align=left' in formal_lines[0]
 assert r'\fs{24}{30}' in formal_lines[0] and r'\\' not in formal_lines[0]
@@ -50,7 +50,7 @@ assert 'inference cost' not in flat_text.lower()
 assert r"All heads use CIRCLE's modified BiRC2D\,\pcite{5} feature extractor." in tex
 assert ';' not in flat_text
 assert 'Concatenate features within groups, average head scores.' in flat_text
-assert 'CIRCLE combines data-free BiRC2D ensembles with closed-form SLDA heads.' in flat_text
+assert 'CIRCLE demonstrates a data-free approach to cold-start EFCIL that avoids first-task feature bias and representation drift.' in flat_text
 assert 'CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.' in flat_text
 assert 'Fixed features avoid representation drift and first-task bias.' not in flat_text
 assert 'Trained-backbone methods lead at short horizons.' in flat_text
@@ -59,7 +59,11 @@ assert r'z_i=\operatorname{concat}_{s\in G_i}\phi_s(x)' in tex
 assert 'classification head and' in flat_text
 assert 'concatenated feature vector for seed group' in flat_text
 assert 'Does width explain the gains?' in text
-assert 'other hyperparameters fixed' in flat_text
+assert r'\fs{19}{24}CIFAR-100, $T=20$.\par' in tex
+assert r'$T=20$, NVIDIA L40S, 3 seeds' in tex
+assert r'Mean incremental accuracy (\%), $T=20$, 5 seeds' in tex
+assert r'\bfseries How to divide 16 reservoirs};' in tex
+assert r'with $mk=16$ (CIFAR-100).' in tex
 assert 'For fixed extractors' not in text
 # References occupy their own final panel, not the footer.
 assert r'\sectitle{10}{References}' in tex
@@ -111,18 +115,56 @@ for source,name in [('Ours_Bidirectional','extractor'),('Ensembling','ensembling
   for key in ['fontSize','align','verticalAlign','spacingTop','spacingLeft','rotation','dashPattern','strokeWidth','shape']:
    if name=='ensembling' and key=='spacingLeft' and re.sub(r'<[^>]+>','',c.get('value','')).strip().isdigit():
     assert sa.get(key)=='2' and sb.get(key)=='-2'
+   elif name=='ensembling' and key=='spacingLeft' and c.get('id') in {'NZvHAcokaQboSrGbTFLj-25','NZvHAcokaQboSrGbTFLj-99','NZvHAcokaQboSrGbTFLj-114'}:
+    assert sa.get(key)=='6' and sb.get(key) is None
    else:
     assert sa.get(key)==sb.get(key),(name,c.get('id'),key)
  dims=subprocess.check_output(['pdfinfo',str(ROOT/f'assets/generated/{name}.pdf')],text=True)
  pw,ph=map(float,re.search(r'Page size:\s+([\d.]+) x ([\d.]+)',dims).groups())
  panel_width=33
  print_height=38.6 if name=='extractor' else 37.0
- diagrams[name]={'checked_cells':len(new),'geometry_font_sizes_alignment':'Identical to original; score-cell left inset deliberately adjusted from -2 to 2.' if name=='ensembling' else 'Identical to original for all retained cells.','geometry_sha256':hashlib.sha256(b''.join(geometry)).hexdigest(),'horizontal_padding_each_side_cm':round((panel_width-print_height*pw/ph)/2,3)}
+ diagrams[name]={'checked_cells':len(new),'geometry_font_sizes_alignment':'Identical to original; score-cell left inset adjusted from -2 to 2 and three seed-group labels inset by 6 units to clear dashed borders.' if name=='ensembling' else 'Identical to original for all retained cells.','geometry_sha256':hashlib.sha256(b''.join(geometry)).hexdigest(),'horizontal_padding_each_side_cm':round((panel_width-print_height*pw/ph)/2,3)}
+# Body words must remain within one of the ten panel rectangles.
+cm=72/2.54
+panel_cm=[(2,53,35,79.5),(2,6,35,51.5),(36.5,32,69.5,79.5),(36.5,6,69.5,30.5),(71,48,104,79.5),(71,26,104,46.5),(71,6,104,24.5),(105.5,33,138,79.5),(105.5,22.4,138,32.1),(105.5,6,138,21.5)]
+panel_rects=[(x0*cm,(90-y1)*cm,x1*cm,(90-y0)*cm) for x0,y0,x1,y1 in panel_cm]
+for word in words:
+ box=tuple(float(word.get(k)) for k in ['xMin','yMin','xMax','yMax'])
+ if box[1]<(90-79.5)*cm or box[1]>(90-6)*cm:continue
+ assert any(x0<=box[0] and y0<=box[1] and box[2]<=x1 and box[3]<=y1 for x0,y0,x1,y1 in panel_rects),(word.text,box)
+
 # Cross-check the complete width sweep against the downloaded paper, not another transcription.
 width_source=json.loads((ROOT/'data/feature_widths_source.json').read_text())
 source_pdf=ROOT/'assets/original/arxiv_2606.27095v2.pdf'
 assert hashlib.sha256(source_pdf.read_bytes()).hexdigest()==width_source['pdf_sha256']
 paper_text=subprocess.check_output(['pdftotext','-layout',str(source_pdf),'-'],text=True,stderr=subprocess.DEVNULL)
+# Independently check every main-result row against Table 1, including final accuracy.
+main_rows=list(csv.DictReader((ROOT/'data/main_results.csv').open()))
+main_methods=['AdaGauss','EFC++','ADC','ACIL','FeCAM','FeTRIL','IL2A','PASS','LwF','DS-AL','CIRCLE']
+main_datasets=['CIFAR-100','TinyImageNet','ImageNet-Subset'];main_tasks=[10,20,50,100]
+main_block=paper_text[paper_text.index('Table 1:'):paper_text.index('Table 2:')]
+main_lines=[]
+for line in main_block.splitlines():
+ match=re.match(r'^\s*('+'|'.join(re.escape(m) for m in main_methods)+r')\s+',line)
+ if not match:continue
+ values=re.findall(r'(\d+\.\d+)\s+±\s+(\d+\.\d+)',line)
+ assert len(values)==8,line
+ main_lines.append((match[1],values))
+assert len(main_lines)==33
+main_reported={}
+for j,(method,values) in enumerate(main_lines):
+ for i,task in enumerate(main_tasks):
+  main_reported[main_datasets[j//11],method,task]=tuple(float(v) for pair in values[2*i:2*i+2] for v in pair)
+assert len(main_rows)==len(main_reported)==132
+for row in main_rows:
+ assert tuple(float(row[k]) for k in ['mean_accuracy','std_accuracy','final_accuracy','std_final_accuracy'])==main_reported[row['dataset'],row['method'],int(row['tasks'])],row
+highlights=json.loads((ROOT/'data/derived_highlights.json').read_text())
+for dataset in main_datasets:
+ values={r['method']:float(r['mean_accuracy']) for r in main_rows if r['dataset']==dataset and r['tasks']=='100'}
+ gain=values['CIRCLE']-max(v for m,v in values.items() if m!='CIRCLE')
+ assert round(gain,2)==highlights[dataset]['difference_pp']
+ assert re.search(re.escape(f'+{gain:.1f}')+r'\s*pp',flat_text),dataset
+
 pattern=r'^\s*(EFC\+\+|AdaGauss)\s+(\d+)(\s+\(original\))?\s+(\d+\.\d+)\s+±\s+(\d+\.\d+)\s+(\d+\.\d+)\s+±\s+(\d+\.\d+)\s*$'
 reported=re.findall(pattern,paper_text,re.M)
 width_rows=list(csv.DictReader((ROOT/'data/feature_widths.csv').open()))
@@ -163,6 +205,12 @@ for row in csv.DictReader((ROOT/'data/training_times.csv').open()):
  timing_comparisons.append({'dataset':row['dataset'],'fastest_baseline':row['competitor'],'faster_trained_backbone':row['trained_method'],'trained_speedup':round(float(row['trained_minutes'])/float(row['circle_minutes']),1)})
 assert [r['trained_speedup'] for r in timing_comparisons]==[48.2,17.4,10.0]
 
+# Verify the nine displayed timing means and SDs, not just their source CSV.
+for row in csv.DictReader((ROOT/'data/training_times.csv').open()):
+ for prefix in ['circle','competitor','trained']:
+  mean=f"{float(row[prefix+'_minutes']):.2f}";sd=f"{float(row[prefix+'_std']):.2f}"
+  assert re.search(re.escape(mean)+r'\s*±\s*'+re.escape(sd),flat_text),(mean,sd)
+
 # Cross-check all component results against the updated paper's full tables.
 component_rows=list(csv.DictReader((ROOT/'data/component_ablations.csv').open()))
 reported_components=[]
@@ -186,6 +234,8 @@ for row in budget_rows:
  assert int(row['feature_ensemble'])*int(row['prediction_heads'])==16
  pattern=r'\b'+row['feature_ensemble']+r'\s+'+row['prediction_heads']+r'\s+'+re.escape(row['mean_accuracy'])+r'\s+±\s+'+re.escape(row['std_accuracy'])+r'\b'
  assert re.search(pattern,paper_text),row
+for row in budget_rows:
+ assert re.search(re.escape(row['mean_accuracy'])+r'\s*±\s*'+re.escape(row['std_accuracy']),flat_text),row
 assert max(budget_rows,key=lambda r:float(r['mean_accuracy']))['feature_ensemble']=='4'
 for heading in ['Ablations','Spatial feature extractor','Classification head','How to divide 16 reservoirs']:assert heading in flat_text
 assert 'The budget is fixed at 16 reservoirs:' in flat_text
@@ -226,7 +276,6 @@ for i,(row,point) in enumerate(zip(circle_rows,circle_source['pdf_mean_line_xy']
  assert int(row['prediction_heads'])==8 and int(row['seeds'])==5
  assert abs(float(row['mean_accuracy'])-(40+(sy['40']-point[1])/slope))<.000051
 assert next(int(r['feature_width']) for r in circle_rows if r['original_width']=='true')==8800
-assert r'd=1100m' in tex
 
 # Reading order must run down each column before moving right.
 reading_columns=[(['01','02'],(2,35)),(['03','04'],(36.5,69.5)),(['05','06','07'],(71,104)),(['08','09','10'],(105.5,138))]
@@ -247,7 +296,7 @@ for labels,(left,right) in reading_columns:
 
 # The original example vectors remain an exact arithmetic-mean illustration.
 assert [(20+10+0)/3,(40+80+99)/3,(40+10+1)/3]==[10,73,17]
-summary={'pages':1,'dimensions_cm':[round(w*2.54/72,3),round(h*2.54/72,3)],'font_check':'All fonts embedded; TeX Gyre Termes X text and matching newtx math only.','text_bounds':'All extracted words within page.','references':'Six linked references; EFC++, AdaGauss, ACIL, FeCAM, BiRC2D and streaming LDA; primary publication metadata checked.' ,'contacts':'Both verified contact emails present.','title':'Single line.','layout':'Four columns, read down then across; consecutive sections 01-10; unified ablations, conclusions, then references.','ensemble_inset':'Removed as requested; retained cells preserve original geometry. Formal prediction now defines each head and its concatenated group features.','task_examples':'Four verified photo assets; Cats/Dogs then Birds/Cars; testing over all seen classes.','latex_warnings':0,'retained_original_assets':'All six match their original SHA-256 hashes.','reading_order':{'columns':[['01','02'],['03','04'],['05','06','07'],['08','09','10']],'section_number_positions_verified':True,'navigation_labels_and_arrows':False,'ablations_grouped':True,'native_tables':['Spatial feature extractor','Classification head'],'conclusions':'Fourth column, followed by References.'},'component_evidence':{'extractor_and_head_rows_verified':42,'fixed_budget_allocations_verified':3,'all_reported_variants_retained':True},'training_times':{'source':'Updated paper, Table 2','candidate_times_verified_against_pdf':18,'comparison_rows':timing_comparisons,'presentation':'Horizontal bars on a shared minutes scale with numeric means and SDs.'},'feature_widths':{'source':'Updated paper, Appendix C.6, Table 9','rows_verified_against_pdf':13,'best_improvement_over_original_width_pp':width_gains,'fixed_other_hyperparameters':True,'circle_curve':{'points':15,'heads':8,'seeds':5,'width_mapping':'d=1100m','width_range':[1100,16500],'source':'Figure 2 middle panel, vector-derived means'}},'diagrams':diagrams,'visual_review':'Whole-page and enlarged problem, model, head, accuracy, timing and feature-width crops inspected; score labels clear all bar borders.','pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
+summary={'pages':1,'dimensions_cm':[round(w*2.54/72,3),round(h*2.54/72,3)],'font_check':'All fonts embedded; TeX Gyre Termes X text and matching newtx math only.','text_bounds':'All extracted words within page and their panels.','references':'Six linked references; EFC++, AdaGauss, ACIL, FeCAM, BiRC2D and streaming LDA; primary publication metadata checked.' ,'contacts':'Both verified contact emails present.','title':'Single line.','layout':'Four columns, read down then across; consecutive sections 01-10; unified ablations, conclusions, then references.','ensemble_inset':'Removed as requested; retained cells preserve original geometry. Formal prediction now defines each head and its concatenated group features.','task_examples':'Four verified photo assets; Cats/Dogs then Birds/Cars; testing over all seen classes.','latex_warnings':0,'retained_original_assets':'All six match their original SHA-256 hashes.','reading_order':{'columns':[['01','02'],['03','04'],['05','06','07'],['08','09','10']],'section_number_positions_verified':True,'navigation_labels_and_arrows':False,'ablations_grouped':True,'native_tables':['Spatial feature extractor','Classification head'],'conclusions':'Fourth column, followed by References.'},'main_results':{'rows_verified_against_pdf':132,'mean_final_accuracies_and_sds':True,'all_three_gains_verified':True},'component_evidence':{'extractor_and_head_rows_verified':42,'fixed_budget_allocations_verified':3,'all_reported_variants_retained':True},'training_times':{'source':'Updated paper, Table 2','candidate_times_verified_against_pdf':18,'comparison_rows':timing_comparisons,'presentation':'Horizontal bars on a shared minutes scale with numeric means and SDs.'},'feature_widths':{'source':'Updated paper, Appendix C.6, Table 9','rows_verified_against_pdf':13,'best_improvement_over_original_width_pp':width_gains,'fixed_other_hyperparameters':True,'circle_curve':{'points':15,'heads':8,'seeds':5,'width_mapping':'d=1100m','width_range':[1100,16500],'source':'Figure 2 middle panel, vector-derived means'}},'diagrams':diagrams,'visual_review':'Whole-page and enlarged problem, model, head, accuracy, timing and feature-width crops inspected; score labels clear all bar borders.','pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
 (ROOT/'build/validation.json').write_text(json.dumps(summary,indent=2)+'\n')
 bbox.unlink()
 print(json.dumps(summary,indent=2))

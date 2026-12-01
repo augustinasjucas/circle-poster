@@ -79,10 +79,10 @@
     },
     "layout_revision": {
       "title": "Full paper title on one line; shorter header.",
-      "problem_setting": "Explicit exemplar-free definition; two sequential disjoint class sets with captioned photos; test over all seen classes without task identity. Three cold-start requirements listed under a dedicated heading. Method-family limitations expressed in full sentences. Method-family descriptions use the author-requested suffer from and feature extractor biased on the first classes wording.",
+      "problem_setting": "Explicit exemplar-free definition; two sequential disjoint class sets with captioned photos; test over all seen classes without task identity. Three cold-start requirements listed under a dedicated heading. Method-family limitations expressed in full sentences. Method-family descriptions use the author-requested suffer from and feature-extractor description, with the grammatical preposition toward in the final audit.",
       "extractor_identity": "Panel 02: Feature extractor (phi_s), with numeric attribution Based on BiRC2D [5]. Full source details are in References. Original portrait diagram retained.",
       "head_story": "Compact statistics, three additive updates and linear prediction; no detailed covariance/weight derivation.",
-      "properties": "Joint-LDA summary and 500-task aside remain removed. Conclusions summarize the contribution of combining data-free BiRC2D ensembles and closed-form SLDA heads, the measured long-horizon accuracy and training-time results, and the short-horizon advantage of trained-backbone methods. Fixed-features-only and unsupported inference-cost claims are removed.",
+      "properties": "The first conclusion emphasizes a data-free approach to cold-start EFCIL that avoids first-task feature bias and representation drift. The measured long-horizon accuracy/training-time result and the short-horizon limitation are retained. The conclusion panel expands into the adjacent gaps, preserving 24/30 pt type and paragraph spacing.",
       "slogan_banner": "Removed.",
       "tiling": "Four columns read top to bottom, then left to right; consecutive sections 01-10. Last column: unified ablations, conclusions, dedicated References panel. Other columns retained.",
       "head_panel_width_cm": {
@@ -96,14 +96,20 @@
       "ensemble": "Prediction introduced with Formally; h_i is the i-th classification head; z_i = concat_{s in G_i} phi_s(x) concatenates features in group G_i. Diagram shifted up 0.5 cm without resizing or editing geometry. All twelve numeric score labels retain the requested inset fix. Formal prediction and definitions form one continuous left-aligned 24/30 pt sentence with natural line wrapping, no forced break before where, and no separate equation line.",
       "added_evidence": "All 42 extractor/head dataset results from Tables 3/6 plus the three fixed-budget allocations in Figure 2. All reported variants retained; means and sample SD over five seeds.",
       "reading_order": "01 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07 -> 08 -> 09 -> 10; conveyed by layout and numbering.",
-      "ablations_grouping": "One section 08 with subheadings Spatial feature extractor, Classification head, How to divide 16 reservoirs. The fixed-budget sentence states m reservoirs per head, k heads, mk=16, before the plot; takeaway is qualified to this budget."
+      "ablations_grouping": "One section 08 with subheadings Spatial feature extractor, Classification head, How to divide 16 reservoirs. The fixed-budget sentence states m reservoirs per head, k heads, mk=16, before the plot; takeaway is qualified to this budget. The sentence below the fixed-budget heading identifies CIFAR-100."
     },
     "illustrative_images": "data/illustration_sources.json",
-    "feature_dimensionality": "Baseline: data/feature_widths_source.json, 13 Table 9 settings, three seeds. CIRCLE: data/circle_feature_widths_source.json, 15 Figure 2 points at fixed k=8, five seeds, converted to d=1100m. Mean curve recovered from original vector PDF. Caption distinguishes protocols. Takeaway: Existing methods gain little from increasing representation width, while CIRCLE benefits; qualification preserves observed small baseline improvements. Protocol note moved above plot.",
+    "feature_dimensionality": "Baseline: data/feature_widths_source.json, 13 Table 9 settings, three seeds. CIRCLE: data/circle_feature_widths_source.json, 15 Figure 2 points at fixed k=8, five seeds, converted to d=1100m. Mean curve recovered from original vector PDF. Caption shows only CIFAR-100 and T=20. Width mechanisms and seed counts remain recorded in the source metadata. Takeaway explicitly limits small baseline gains to widths above their original settings, and states that CIRCLE benefits from feature ensembling.",
     "training_comparisons": "Restored horizontal training-time bars on one shared minutes scale: CIRCLE, fastest reported baseline and faster EFC++/AdaGauss for each dataset. Numeric means and SDs; no speedup/family tags or protocol footer.",
     "component_ablations": "Native LaTeX tables for all seven extractor and seven head variants across three datasets; all 42 mean/SD values retained, CIRCLE rows bold. Source: data/component_ablations_source.json. Both native tables use the single-line abbreviation ImgNet-Subset; underlying dataset identifiers and all values are unchanged.",
     "editorial_cleanup": "Removed navigation text/arrows, repeated numerical takeaways, protocol strings and redundant figure captions. Retained definitions, attribution and controls needed for interpreting comparisons. Text-width nodes explicitly end paragraphs with active font/leading and use ragged-right alignment. Visible poster prose contains no semicolons. Ensemble subtitle uses the author-requested comma wording.",
     "mixed_presentation": "Training times and fixed-budget grouping restored to figures. Spatial feature extractor and classification head are native LaTeX tables; horizon and width trends remain plots.",
-    "citations": "Six linked numbered references in dedicated panel 10 below Conclusions; references.tex contains full linked titles. Primary publication metadata in data/references.json, verified 2026-12-01. EFC++ IJCV 2026 publication replaces its 2025 preprint citation; experimental data unchanged."
+    "citations": "Six linked numbered references in dedicated panel 10 below Conclusions; references.tex contains full linked titles. Primary publication metadata in data/references.json, verified 2026-12-01. EFC++ IJCV 2026 publication replaces its 2025 preprint citation; experimental data unchanged.",
+    "compact_experiment_notes": {
+      "training_times": "T=20, NVIDIA L40S, 3 seeds, placed beside the heading.",
+      "feature_widths": "Only CIFAR-100 and T=20 are displayed. Width mappings, head counts, and seed details remain in source metadata.",
+      "ablations": "T=20 and 5 seeds stated once beside the section metric; the grouping explanation identifies CIFAR-100 below its heading.",
+      "group_label_spacing": "Three ensemble seed-group labels have spacingLeft=6, preserving all cell geometry."
+    }
   }
 }

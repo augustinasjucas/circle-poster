@@ -10,6 +10,6 @@
   "seeds": 3,
   "metric": "Mean incremental accuracy (%)",
   "protocol": "Other hyperparameters held fixed, not retuned per width; EFC++ final residual-stage channels changed; AdaGauss final bottleneck changed. Separate from five-seed main results.",
-  "interpretation": "Limited gains within the tested width ranges; not a dimension-matched comparison with CIRCLE.",
+  "interpretation": "Limited additional gains beyond the original baseline widths. Not a dimension-matched or equal-budget comparison with CIRCLE.",
   "rows": 13
 }

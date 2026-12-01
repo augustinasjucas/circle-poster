@@ -23,8 +23,8 @@ this document as context rather than a reason to undo later user-approved change
   Keep this as one continuous, left-aligned 24/30 pt sentence with natural line
   wrapping. Do not insert manual line breaks before “where” or display the equation.
 - 05-07: Horizon accuracy curves, training-time bars, and width study including CIRCLE.
-  Width takeaway: “Existing methods gain little from increasing representation width,
-  while CIRCLE benefits.” The protocol note sits above the plot.
+  Width takeaway: “Baselines gain little beyond their original widths. More reservoir features help CIRCLE.” The CIFAR-100 protocol note sits above the plot. The fixed-budget plot identifies CIFAR-100 in the explanatory sentence below its heading. The width takeaway refers to gains beyond the
+  original baseline widths, not gains from the smallest tested widths.
 - 08: Extractor and head ablations are native LaTeX tables.
   Each retains all seven variants across three datasets, means and uncertainties,
   matching dataset columns and bold CIRCLE rows. Both use “ImgNet-Subset” to keep
@@ -33,22 +33,26 @@ this document as context rather than a reason to undo later user-approved change
   The head ablation heading is **Classification head**. Its control sentence is
   “All heads use CIRCLE's modified BiRC2D [5] feature extractor.”
 - 09: Three concise conclusions cover the method contribution, measured results and
-  short-horizon limitation. The first point explicitly combines data-free BiRC2D
-  ensembles with closed-form SLDA heads. Do not attribute the full behavior to
-  fixed features alone. Both verified author emails appear in the header.
+  short-horizon limitation. The first point emphasizes the data-free approach to cold-start EFCIL and its
+  avoidance of first-task feature bias and representation drift. Both verified author emails appear in the header.
 - Six numbered citations link to dedicated panel 10 below Conclusions: EFC++, AdaGauss,
   ACIL, FeCAM, BiRC2D and streaming LDA. EFC++ cites the published IJCV 2026 version.
   The last column is 08 Ablations, 09 Conclusions, 10 References. Preserve the citations. `references.tex` and `data/references.json` hold their details.
+- Compact experiment notes: training times show T=20, NVIDIA L40S and 3 seeds.
+  The width note shows only CIFAR-100 and T=20, as requested.
+  Width mappings, head counts and seed details remain in the source metadata. The section 08 metric line states T=20 and 5 seeds once for all
+  ablations, including the CIFAR-100 fixed-budget plot.
 - Latest PDF passed `scripts/validate_poster.py` and visual inspection.
-  The report is included as `reports/validation.json`.
+  The validation report is included as `reports/validation.json`. The final audit
+  and its documented paper/code averaging mismatch are in `reports/final_audit.json`.
 
 ## Exact wording recently approved
 
 - Train throughout: “They suffer from feature drift and can accumulate approximation errors.”
-- Freeze after task 1: “They learn a feature extractor biased on the first classes,
+- Freeze after task 1: “Their feature extractor is biased toward the first classes,
   limiting transfer to later tasks.”
 - Ensemble subtitle: “Concatenate features within groups, average head scores.”
-- First conclusion: “CIRCLE combines data-free BiRC2D ensembles with closed-form SLDA heads.”
+- First conclusion: “CIRCLE demonstrates a data-free approach to cold-start EFCIL that avoids first-task feature bias and representation drift.”
 - Second conclusion: “CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.”
 - Third conclusion: “Trained-backbone methods lead at short horizons.”
 - Use “Based on BiRC2D [5]” and the numbered citations, not mixed author-year/[number] style.
@@ -67,6 +71,7 @@ this document as context rather than a reason to undo later user-approved change
   connector routes, font sizes and alignment are checked against the originals.
 - The extractor inset in the ensemble is intentionally removed. The 12 score labels
   have a deliberate left-inset adjustment from -2 to 2 so they clear bar borders.
+  The three seed-group labels use spacingLeft=6 to clear their dashed group borders.
 - Keep the classifier explanation compact. Do not restore full LDA derivations.
 - Do not claim inference-cost results: the poster does not measure or show them.
   The third conclusion is “Trained-backbone methods lead at short horizons.”

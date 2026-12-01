@@ -5,7 +5,7 @@
     90.0
   ],
   "font_check": "All fonts embedded; TeX Gyre Termes X text and matching newtx math only.",
-  "text_bounds": "All extracted words within page.",
+  "text_bounds": "All extracted words within page and their panels.",
   "references": "Six linked references; EFC++, AdaGauss, ACIL, FeCAM, BiRC2D and streaming LDA; primary publication metadata checked.",
   "contacts": "Both verified contact emails present.",
   "title": "Single line.",
@@ -43,6 +43,11 @@
       "Classification head"
     ],
     "conclusions": "Fourth column, followed by References."
+  },
+  "main_results": {
+    "rows_verified_against_pdf": 132,
+    "mean_final_accuracies_and_sds": true,
+    "all_three_gains_verified": true
   },
   "component_evidence": {
     "extractor_and_head_rows_verified": 42,
@@ -103,11 +108,11 @@
     },
     "ensembling": {
       "checked_cells": 95,
-      "geometry_font_sizes_alignment": "Identical to original; score-cell left inset deliberately adjusted from -2 to 2.",
+      "geometry_font_sizes_alignment": "Identical to original; score-cell left inset adjusted from -2 to 2 and three seed-group labels inset by 6 units to clear dashed borders.",
       "geometry_sha256": "7b9f3a6194ddf3ce20717c4c9c2e5b7c2cfa26f343f541623ac710e437c27f4a",
       "horizontal_padding_each_side_cm": 0.876
     }
   },
   "visual_review": "Whole-page and enlarged problem, model, head, accuracy, timing and feature-width crops inspected; score labels clear all bar borders.",
-  "pdf_sha256": "a4720cb181706ea8f3812b054f3d9e812122f26d643fe10f593a283df441d611"
+  "pdf_sha256": "617cad2241074bc4cae490ab8a3b64b7d297bf3a93197d50b2c01d6539630eca"
 }

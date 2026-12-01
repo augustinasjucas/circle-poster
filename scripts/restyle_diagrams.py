@@ -2,6 +2,7 @@
 
 Colors, font family and equivalent font-matched math markup change.
 Twelve score labels also receive the explicitly requested left-padding fix. The
+three seed-group labels receive an inset to clear their dashed borders. The
 ensemble's percent signs are removed because the implementation averages raw
 SLDA scores. Thesis-specific references and the redundant extractor inset are
 omitted. Every
@@ -12,6 +13,7 @@ import json,re,xml.etree.ElementTree as E
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/drawio/poster';OUT.mkdir(exist_ok=True)
 INK='#26323D'
+GROUP_LABEL_IDS={'NZvHAcokaQboSrGbTFLj-25','NZvHAcokaQboSrGbTFLj-99','NZvHAcokaQboSrGbTFLj-114'}
 COLOR_MAP={
  '#ff6666':'#D7EEEA','#ea6b66':'#D7EEEA','#ffe342':'#EDF6F4',
  '#a9c4eb':'#EDF6F4','#e6e6e6':'#FFFFFF',
@@ -71,6 +73,10 @@ for original,name in [('Ours_Bidirectional','extractor'),('Ensembling','ensembli
   if name=='ensembling' and re.sub(r'<[^>]+>','',c.get('value','')).strip().isdigit():
    assert d.get('spacingLeft')=='-2'
    d['spacingLeft']='2'
+  # Keep seed-group text clear of the dashed left border without moving cells.
+  if name=='ensembling' and c.get('id') in GROUP_LABEL_IDS:
+   assert 'spacingLeft' not in d
+   d['spacingLeft']='6'
   putstyle(c,d)
  # Check every retained cell's complete geometry, terminals and text sizing.
  src={c.get('id'):c for c in source.findall('.//mxCell')}
@@ -84,10 +90,12 @@ for original,name in [('Ours_Bidirectional','extractor'),('Ensembling','ensembli
   for key in ['fontSize','align','verticalAlign','spacingTop','spacingLeft','rotation','dashPattern','strokeWidth','shape']:
    if name=='ensembling' and key=='spacingLeft' and re.sub(r'<[^>]+>','',c.get('value','')).strip().isdigit():
     assert a.get(key)=='2' and b.get(key)=='-2'
+   elif name=='ensembling' and key=='spacingLeft' and c.get('id') in GROUP_LABEL_IDS:
+    assert a.get(key)=='6' and b.get(key) is None
    else:
     assert a.get(key)==b.get(key),(name,c.get('id'),key)
   checked+=1
  tree.write(OUT/f'{name}.drawio',encoding='utf-8',xml_declaration=True)
- report[name]={'retained_cells':checked,'geometry':'Identical to source for every retained cell, including connector points.','font_sizes_alignment_shapes':'Identical to source; numeric score cells have spacingLeft=2 instead of -2, explicitly requested by the author.' if name=='ensembling' else 'Identical to source.','omitted_annotations_or_redundant_inset':omitted,'score_label_padding':{'cells':12,'spacingLeft_before':-2,'spacingLeft_after':2} if name=='ensembling' else None,'semantic_changes':['Percent signs removed from example class scores to match the public implementation.','Extractor labels use U+03D5 phi to match LaTeX phi, rather than the alternate U+03C6 form.'] if name=='ensembling' else []}
+ report[name]={'retained_cells':checked,'geometry':'Identical to source for every retained cell, including connector points.','font_sizes_alignment_shapes':'Identical to source; numeric score cells have spacingLeft=2 instead of -2 and three seed-group labels have spacingLeft=6, explicitly requested by the author.' if name=='ensembling' else 'Identical to source.','omitted_annotations_or_redundant_inset':omitted,'score_label_padding':{'cells':12,'spacingLeft_before':-2,'spacingLeft_after':2} if name=='ensembling' else None,'group_label_padding':{'cells':3,'spacingLeft_before':None,'spacingLeft_after':6} if name=='ensembling' else None,'semantic_changes':['Percent signs removed from example class scores to match the public implementation.','Extractor labels use U+03D5 phi to match LaTeX phi, rather than the alternate U+03C6 form.'] if name=='ensembling' else []}
 (ROOT/'data/diagram_equivalence.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

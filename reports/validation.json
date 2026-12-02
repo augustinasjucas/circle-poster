@@ -6,11 +6,11 @@
   ],
   "font_check": "All fonts embedded; TeX Gyre Termes X text and matching newtx math only.",
   "text_bounds": "All extracted words within page and their panels.",
-  "references": "Six linked references; EFC++, AdaGauss, ACIL, FeCAM, BiRC2D and streaming LDA; primary publication metadata checked.",
+  "references": "Six numbered citations and the original References panel, with linked publication titles.",
   "contacts": "Both verified contact emails present.",
   "title": "Single line.",
-  "layout": "Four columns, read down then across; consecutive sections 01-10; unified ablations, conclusions, then references.",
-  "ensemble_inset": "Removed as requested; retained cells preserve original geometry. Formal prediction now defines each head and its concatenated group features.",
+  "layout": "Four columns, read down then across; consecutive sections 01-10; ablations, concise conclusions and references; component rationale is in the method panels.",
+  "ensemble_inset": "Removed as requested; retained cells preserve original geometry. The full-model overview links extractors to section 02 and prediction heads to section 04. Group features equal concatenated single-reservoir embeddings.",
   "task_examples": "Four verified photo assets; Cats/Dogs then Birds/Cars; testing over all seen classes.",
   "latex_warnings": 0,
   "retained_original_assets": "All six match their original SHA-256 hashes.",
@@ -42,7 +42,7 @@
       "Spatial feature extractor",
       "Classification head"
     ],
-    "conclusions": "Fourth column, followed by References."
+    "conclusions": "Fourth column, with only the three accepted takeaways, followed by References."
   },
   "main_results": {
     "rows_verified_against_pdf": 132,
@@ -104,15 +104,15 @@
       "checked_cells": 414,
       "geometry_font_sizes_alignment": "Identical to original for all retained cells.",
       "geometry_sha256": "79a45403e2d9c6efd6f483be4440357f28a51f781483f728970ce10db64afd39",
-      "horizontal_padding_each_side_cm": 3.342
+      "horizontal_padding_each_side_cm": 3.771
     },
     "ensembling": {
       "checked_cells": 95,
       "geometry_font_sizes_alignment": "Identical to original; score-cell left inset adjusted from -2 to 2 and three seed-group labels inset by 6 units to clear dashed borders.",
       "geometry_sha256": "7b9f3a6194ddf3ce20717c4c9c2e5b7c2cfa26f343f541623ac710e437c27f4a",
-      "horizontal_padding_each_side_cm": 0.876
+      "horizontal_padding_each_side_cm": 1.509
     }
   },
   "visual_review": "Whole-page and enlarged problem, model, head, accuracy, timing and feature-width crops inspected; score labels clear all bar borders.",
-  "pdf_sha256": "14a527b509224f32fbecc9b77615e59a94ed0bd456a1ce7637c15d37b5d6a0be"
+  "pdf_sha256": "27b1c85b49a5ebf409a5fd648f02c9a5ed2a57f6b74e2385d7994502e46ee160"
 }

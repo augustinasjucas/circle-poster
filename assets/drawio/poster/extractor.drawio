@@ -1603,7 +1603,7 @@
         <mxCell id="l6394ajTKWHH6tfRQTn1-801" parent="1" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fontFamily=TeXGyreTermesX;fontStyle=0;fontColor=#26323D;" value="" vertex="1">
           <mxGeometry height="99" width="20" x="374" y="667.23" as="geometry" />
         </mxCell>
-        <mxCell id="l6394ajTKWHH6tfRQTn1-802" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=TeXGyreTermesX;fontSize=20;fontStyle=0;fontColor=#26323D;" value="&lt;span&gt;Output embedding&lt;/span&gt;" vertex="1">
+        <mxCell id="l6394ajTKWHH6tfRQTn1-802" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=TeXGyreTermesX;fontSize=20;fontStyle=0;fontColor=#26323D;" value="Embedding&lt;br&gt;&lt;i&gt;ϕ&lt;/i&gt;&lt;sub&gt;&lt;i&gt;s&lt;/i&gt;&lt;/sub&gt;(&lt;i&gt;x&lt;/i&gt;)" vertex="1">
           <mxGeometry height="18.24" width="81" x="345.5" y="778.6100000000001" as="geometry" />
         </mxCell>
         <mxCell id="l6394ajTKWHH6tfRQTn1-811" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;endSize=3;fontFamily=TeXGyreTermesX;fontStyle=0;fontColor=#26323D;" value="">

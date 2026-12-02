@@ -15,7 +15,9 @@
     ],
     "score_label_padding": null,
     "group_label_padding": null,
-    "semantic_changes": []
+    "semantic_changes": [
+      "Output embedding is explicitly labeled as the single-reservoir feature \u03d5_s(x)."
+    ]
   },
   "ensembling": {
     "retained_cells": 95,

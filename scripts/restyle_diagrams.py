@@ -69,6 +69,9 @@ for original,name in [('Ours_Bidirectional','extractor'),('Ensembling','ensembli
    v=re.sub(r'\$\$(.*?)\$\$',markup,v)
    v=re.sub(r'\\\((.*?)\\\)',markup,v)
    c.set('value',v)
+  # Name the single-reservoir output explicitly to distinguish it from group features.
+  if name=='extractor' and c.get('id')=='l6394ajTKWHH6tfRQTn1-802':
+   c.set('value','Embedding<br><i>ϕ</i><sub><i>s</i></sub>(<i>x</i>)')
   # Requested label inset: move all example score text off the bar borders.
   if name=='ensembling' and re.sub(r'<[^>]+>','',c.get('value','')).strip().isdigit():
    assert d.get('spacingLeft')=='-2'
@@ -96,6 +99,6 @@ for original,name in [('Ours_Bidirectional','extractor'),('Ensembling','ensembli
     assert a.get(key)==b.get(key),(name,c.get('id'),key)
   checked+=1
  tree.write(OUT/f'{name}.drawio',encoding='utf-8',xml_declaration=True)
- report[name]={'retained_cells':checked,'geometry':'Identical to source for every retained cell, including connector points.','font_sizes_alignment_shapes':'Identical to source; numeric score cells have spacingLeft=2 instead of -2 and three seed-group labels have spacingLeft=6, explicitly requested by the author.' if name=='ensembling' else 'Identical to source.','omitted_annotations_or_redundant_inset':omitted,'score_label_padding':{'cells':12,'spacingLeft_before':-2,'spacingLeft_after':2} if name=='ensembling' else None,'group_label_padding':{'cells':3,'spacingLeft_before':None,'spacingLeft_after':6} if name=='ensembling' else None,'semantic_changes':['Percent signs removed from example class scores to match the public implementation.','Extractor labels use U+03D5 phi to match LaTeX phi, rather than the alternate U+03C6 form.'] if name=='ensembling' else []}
+ report[name]={'retained_cells':checked,'geometry':'Identical to source for every retained cell, including connector points.','font_sizes_alignment_shapes':'Identical to source; numeric score cells have spacingLeft=2 instead of -2 and three seed-group labels have spacingLeft=6, explicitly requested by the author.' if name=='ensembling' else 'Identical to source.','omitted_annotations_or_redundant_inset':omitted,'score_label_padding':{'cells':12,'spacingLeft_before':-2,'spacingLeft_after':2} if name=='ensembling' else None,'group_label_padding':{'cells':3,'spacingLeft_before':None,'spacingLeft_after':6} if name=='ensembling' else None,'semantic_changes':['Percent signs removed from example class scores to match the public implementation.','Extractor labels use U+03D5 phi to match LaTeX phi, rather than the alternate U+03C6 form.'] if name=='ensembling' else ['Output embedding is explicitly labeled as the single-reservoir feature ϕ_s(x).']}
 (ROOT/'data/diagram_equivalence.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

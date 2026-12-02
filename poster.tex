@@ -79,19 +79,19 @@
 
 \draw[panel] (2,6) rectangle (35,51.5);
 \node[anchor=north west,inner sep=0pt] at (3.5,50.3) {\sectitle{02}{Feature extractor ($\phi_s$)}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (3.5,47.9) {\fs{26}{32}Based on BiRC2D\,\pcite{5}.\par};
-\node[anchor=north,inner sep=0pt] at (18.5,46.0) {\includegraphics[height=38.6cm]{assets/generated/extractor.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (3.5,47.9) {\fs{26}{32}Adapted BiRC2D\,\pcite{5} captures spatial image structure without backbone training. Each $\phi_s$ is one random instance.\par};
+\node[anchor=north,inner sep=0pt] at (18.5,45.0) {\includegraphics[height=37.4cm]{assets/generated/extractor.pdf}};
 
 % Column 2: grouped model and its streaming head.
 \draw[panel] (36.5,32) rectangle (69.5,79.5);
-\node[anchor=north west,inner sep=0pt] at (38,78.3) {\sectitle{03}{Feature and head ensembling}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,75.9) {\fs{25}{31}\textbf{Concatenate features within groups, average head scores.}\par};
-\node[anchor=north,inner sep=0pt] at (53,74.2) {\includegraphics[height=37.0cm]{assets/generated/ensembling.pdf}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,36.2) {\fs{24}{30}Formally, $\hat y=\arg\max_c\,\frac1k\sum_{i=1}^{k}[h_i(z_i)]_c$, where $h_i$ is the $i$-th classification head and $z_i=\operatorname{concat}_{s\in G_i}\phi_s(x)$ is the concatenated feature vector for seed group $G_i$.\par};
+\node[anchor=north west,inner sep=0pt] at (38,78.3) {\sectitle{03}{CIRCLE overview}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,75.9) {\fs{24}{30}\textbf{Two-level ensembling.} Outputs from random feature extractor instances $\phi_s$ (02) are concatenated within groups (\textbf{feature ensembling}). Each group feeds an independent prediction head $h_i$ (04), whose scores are averaged (\textbf{prediction ensembling}).\par};
+\node[anchor=north,inner sep=0pt] at (53,72.0) {\includegraphics[height=35.5cm]{assets/generated/ensembling.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,35.5) {\fs{24}{30}Formally, $\hat y=\arg\max_c\,\frac1k\sum_{i=1}^{k}[h_i(z_i)]_c$, where $h_i$ is a prediction head (04) and $z_i=\Phi_{G_i}(x)=\operatorname{concat}_{s\in G_i}\phi_s(x)$ concatenates the outputs of extractors (02) in seed group $G_i$.\par};
 
 \draw[panel] (36.5,6) rectangle (69.5,30.5);
-\node[anchor=north west,inner sep=0pt] at (38,29.3) {\sectitle{04}{Classification head $h_i$}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,26.9) {\fs{28}{35}Each group feeds a streaming LDA head $h_i$\,\pcite{6} with input $z_i$.\par};
+\node[anchor=north west,inner sep=0pt] at (38,29.3) {\sectitle{04}{Prediction head $h_i$}};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,26.9) {\fs{28}{35}Inside each $h_i$ box in (03): a streaming LDA\,\pcite{6} head with input $z_i$.\par};
 \node[anchor=north west,inner sep=0pt,text=ink] at (38,24.9) {\fs{30}{36}\bfseries Update three running statistics};
 \node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,23.3) {\fs{28}{35}Initialize class counts $n_{i,c}$, feature sums $T_{i,c}$ and second moments $M_i$ to zero.\par};
 \node[anchor=north west,inner sep=0pt,text=ink] at (38,20.2) {\fs{28}{35}On observing $(z_i,y)$:};
@@ -100,50 +100,51 @@
 \draw[rulegray,line width=1pt] (38,15.5)--(68,15.5);
 \node[anchor=north west,inner sep=0pt,text=ink] at (38,14.5) {\fs{30}{36}\bfseries Predict class scores};
 \node[anchor=north west,inner sep=0pt,text=ink] at (38,12.7) {\fs{36}{44}$h_i(z_i)=W_i^\top z_i+b_i$};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,9.5) {\fs{28}{35}Class means and a shared covariance determine $W_i$ and $b_i$ in closed form from these statistics.\par};
+\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (38,10.3) {\fs{28}{35}SLDA pools covariance across classes for stable estimation. The running statistics determine $W_i$ and $b_i$ in closed form.\par};
 
 % Column 3: performance, efficiency and the width study.
-\draw[panel] (71,48) rectangle (104,79.5);
+\draw[panel] (71,48) rectangle (102.7,79.5);
 \node[anchor=north west,inner sep=0pt] at (72.5,78.3) {\sectitle{05}{Longer horizons, larger gains}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (72.5,75.9) {\fs{25}{31}Gains are relative to the strongest baseline at $T=100$.\par};
-\node[anchor=north west,inner sep=0pt] at (72.5,73.6) {\includegraphics[width=30cm]{assets/generated/task_horizons.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=28.7cm,align=left,text=ink] at (72.5,75.9) {\fs{25}{31}Gains are relative to the strongest baseline at $T=100$.\par};
+\node[anchor=north west,inner sep=0pt] at (72.5,73.6) {\includegraphics[width=28.7cm]{assets/generated/task_horizons.pdf}};
 
-\draw[panel] (71,26) rectangle (104,46.5);
+\draw[panel] (71,26) rectangle (102.7,46.5);
 \node[anchor=north west,inner sep=0pt] at (72.5,45.3) {\sectitle{06}{Faster training}};
-\node[anchor=north east,inner sep=0pt,text=ink] at (102.5,44.9) {\fs{19}{24}$T=20$, NVIDIA L40S, 3 seeds};
+\node[anchor=north east,inner sep=0pt,text=ink] at (101.2,44.9) {\fs{19}{24}$T=20$, NVIDIA L40S, 3 seeds};
 \input{assets/generated/training_times.tex}
 
-\draw[panel] (71,6) rectangle (104,24.5);
+\draw[panel] (71,6) rectangle (102.7,24.5);
 \node[anchor=north west,inner sep=0pt] at (72.5,23.3) {\sectitle{07}{Does width explain the gains?}};
-\node[anchor=north west,inner sep=0pt] at (72.5,19.0) {\includegraphics[width=30cm]{assets/generated/feature_widths.pdf}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (72.5,21.3) {\fs{19}{24}CIFAR-100, $T=20$.\par};
+\node[anchor=north west,inner sep=0pt] at (72.5,19.0) {\includegraphics[width=28.7cm]{assets/generated/feature_widths.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=28.7cm,align=left,text=ink] at (72.5,21.3) {\fs{19}{24}CIFAR-100, $T=20$.\par};
 
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (72.5,9.1) {\fs{24}{30}Baselines gain little beyond their original widths. More reservoir features help CIRCLE.\par};
+\node[anchor=north west,inner sep=0pt,text width=28.7cm,align=left,text=ink] at (72.5,9.1) {\fs{23}{29}\raggedright Baselines gain little beyond their original widths. More reservoir features help CIRCLE.\par};
 
-% Column 4: ablations, conclusions and a dedicated references panel.
-\draw[panel] (105.5,33) rectangle (138,79.5);
-\node[anchor=north west,inner sep=0pt] at (106.75,78.3) {\sectitle{08}{Ablations}};
-\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,76.1) {\fs{21}{27}Mean incremental accuracy (\%), $T=20$, 5 seeds};
-\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,74.4) {\fs{29}{35}\bfseries Spatial feature extractor};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,73.0) {\fs{23}{29}All extractors are untrained and use SLDA.\par};
+% Column 4: ablations, conclusions and the original references panel.
+\draw[panel] (104.2,33) rectangle (138,79.5);
+\node[anchor=north west,inner sep=0pt] at (105.45,78.3) {\sectitle{08}{Ablations}};
+\node[anchor=north west,inner sep=0pt,text=ink] at (105.45,76.1) {\fs{21}{27}Mean incremental accuracy (\%), $T=20$, 5 seeds};
+\node[anchor=north west,inner sep=0pt,text=ink] at (105.45,74.4) {\fs{29}{35}\bfseries Spatial feature extractor};
+\node[anchor=north west,inner sep=0pt,text width=31.3cm,align=left,text=ink] at (105.45,73.0) {\fs{23}{29}All extractors are untrained and use SLDA.\par};
 \input{assets/generated/extractor_ablation.tex}
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,60.8) {\fs{19}{24}Extractor-specific settings and ensemble sizes are tuned separately.\par};
-\draw[rulegray,line width=1pt] (106.75,59.7)--(136.75,59.7);
-\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,59.3) {\fs{29}{35}\bfseries Classification head};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,57.9) {\fs{23}{29}All heads use CIRCLE's modified BiRC2D\,\pcite{5} feature extractor.\par};
+\node[anchor=north west,inner sep=0pt,text width=31.3cm,align=left,text=ink] at (105.45,60.8) {\fs{19}{24}Extractor-specific settings and ensemble sizes are tuned separately.\par};
+\draw[rulegray,line width=1pt] (105.45,59.7)--(136.75,59.7);
+\node[anchor=north west,inner sep=0pt,text=ink] at (105.45,59.3) {\fs{29}{35}\bfseries Classification head};
+\node[anchor=north west,inner sep=0pt,text width=31.3cm,align=left,text=ink] at (105.45,57.9) {\fs{23}{29}All heads use CIRCLE's modified BiRC2D\,\pcite{5} feature extractor.\par};
 \input{assets/generated/head_ablation.tex}
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,45.7) {\fs{19}{24}Head-specific settings and ensemble sizes are tuned separately.\par};
-\draw[rulegray,line width=1pt] (106.75,44.6)--(136.75,44.6);
-\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,44.2) {\fs{29}{35}\bfseries How to divide 16 reservoirs};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,42.7) {\fs{23}{29}The budget is fixed at 16 reservoirs: $m$ per head and $k$ heads, with $mk=16$ (CIFAR-100).\par};
-\node[anchor=north,inner sep=0pt] at (121.75,41.2) {\includegraphics[width=25cm]{assets/generated/grouping_budget.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=31.3cm,align=left,text=ink] at (105.45,45.7) {\fs{19}{24}Head-specific settings and ensemble sizes are tuned separately.\par};
+\draw[rulegray,line width=1pt] (105.45,44.6)--(136.75,44.6);
+\node[anchor=north west,inner sep=0pt,text=ink] at (105.45,44.2) {\fs{29}{35}\bfseries How to divide 16 reservoirs};
+\node[anchor=north west,inner sep=0pt,text width=31.3cm,align=left,text=ink] at (105.45,42.7) {\fs{23}{29}The budget is fixed at 16 reservoirs: $m$ per head and $k$ heads, with $mk=16$ (CIFAR-100).\par};
+\node[anchor=north,inner sep=0pt] at (121.1,41.4) {\includegraphics[width=25cm]{assets/generated/grouping_budget.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=31.3cm,align=left,text=ink] at (105.45,34.2) {\fs{23}{29}\raggedright These ablations support our choice of BiRC2D features, SLDA heads and two-level ensembling.\par};
 
-\draw[panel] (105.5,22.4) rectangle (138,32.1);
-\node[anchor=north west,inner sep=0pt] at (106.75,30.9) {\sectitle{09}{Conclusions}};
-\node[anchor=north west,inner sep=0pt,text width=30cm,align=left,text=ink] at (106.75,29.0) {\fs{24}{30}\setlength{\parskip}{.35cm}\hangindent=.7cm\hangafter=1 $\bullet$ CIRCLE demonstrates a data-free approach to cold-start EFCIL that avoids first-task feature bias and representation drift.\par\hangindent=.7cm\hangafter=1 $\bullet$ CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.\par\hangindent=.7cm\hangafter=1 $\bullet$ Trained-backbone methods lead at short horizons.\par};
+\draw[panel] (104.2,22.4) rectangle (138,32.1);
+\node[anchor=north west,inner sep=0pt] at (105.45,30.9) {\sectitle{09}{Conclusions}};
+\node[anchor=north west,inner sep=0pt,text width=31.3cm,align=left,text=ink] at (105.45,29.0) {\fs{24}{30}\setlength{\parskip}{.35cm}\hangindent=.7cm\hangafter=1 $\bullet$ CIRCLE demonstrates a data-free approach to cold-start EFCIL that avoids first-task feature bias and representation drift.\par\hangindent=.7cm\hangafter=1 $\bullet$ CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.\par\hangindent=.7cm\hangafter=1 $\bullet$ Trained-backbone methods lead at short horizons.\par};
 
-\draw[panel] (105.5,6) rectangle (138,21.5);
-\node[anchor=north west,inner sep=0pt] at (106.75,20.3) {\sectitle{10}{References}};
+\draw[panel] (104.2,6) rectangle (138,21.5);
+\node[anchor=north west,inner sep=0pt] at (105.45,20.3) {\sectitle{10}{References}};
 \input{references.tex}
 
 \draw[rulegray,line width=1.2pt] (2,4.7)--(138,4.7);

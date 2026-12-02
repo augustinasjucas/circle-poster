@@ -37,7 +37,8 @@ assert '500-task' not in text and 'T = 500' not in text
 assert r'\phi_s:\mathcal{X}' not in tex
 assert r'\textbf{Output:}' not in tex
 assert r'\sectitle{02}{Feature extractor ($\phi_s$)}' in tex
-assert r'Based on BiRC2D\,\pcite{5}.' in tex
+assert 'captures spatial image structure without backbone training.' in flat_text
+assert r'Each $\phi_s$ is one random instance.' in tex
 assert 'Nakanishi' not in tex
 assert 'They suffer from feature drift and can accumulate approximation errors.' in flat_text
 assert 'Their feature extractor is biased toward the first classes, limiting transfer to later tasks.' in flat_text
@@ -49,38 +50,52 @@ assert 'Formally, $' in formal_lines[0]
 assert 'inference cost' not in flat_text.lower()
 assert r"All heads use CIRCLE's modified BiRC2D\,\pcite{5} feature extractor." in tex
 assert ';' not in flat_text
-assert 'Concatenate features within groups, average head scores.' in flat_text
+assert 'Two-level ensembling.' in flat_text
+assert r'Outputs from random feature extractor instances $\phi_s$ (02)' in tex
+assert 'are concatenated within groups' in flat_text
+assert r'independent prediction head $h_i$ (04)' in tex
+assert 'whose scores are averaged' in flat_text
+assert 'feature ensembling' in flat_text and 'prediction ensembling' in flat_text
+assert 'CIRCLE overview' in flat_text
+assert 'Inside each' in flat_text and 'box in (03)' in flat_text
+assert 'Why BiRC2D and SLDA?' not in flat_text
+assert 'SLDA pools covariance across classes for stable estimation.' in flat_text
+extractor_text=subprocess.check_output(['pdftotext',str(ROOT/'assets/generated/extractor.pdf'),'-'],text=True)
+assert 'Embedding' in extractor_text and 'ϕ' in extractor_text
 assert 'CIRCLE demonstrates a data-free approach to cold-start EFCIL that avoids first-task feature bias and representation drift.' in flat_text
 assert 'CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.' in flat_text
 assert 'Fixed features avoid representation drift and first-task bias.' not in flat_text
 assert 'Trained-backbone methods lead at short horizons.' in flat_text
 assert 'Formally,' in flat_text
-assert r'z_i=\operatorname{concat}_{s\in G_i}\phi_s(x)' in tex
-assert 'classification head and' in flat_text
-assert 'concatenated feature vector for seed group' in flat_text
+assert r'z_i=\Phi_{G_i}(x)=\operatorname{concat}_{s\in G_i}\phi_s(x)' in tex
+assert 'is a prediction head (04)' in flat_text
+assert 'concatenates the outputs of extractors (02) in seed group' in flat_text
 assert 'Does width explain the gains?' in text
 assert r'\fs{19}{24}CIFAR-100, $T=20$.\par' in tex
 assert r'$T=20$, NVIDIA L40S, 3 seeds' in tex
 assert r'Mean incremental accuracy (\%), $T=20$, 5 seeds' in tex
+assert 'These ablations support our choice of BiRC2D features, SLDA heads and two-level ensembling.' in flat_text
 assert r'\bfseries How to divide 16 reservoirs};' in tex
 assert r'with $mk=16$ (CIFAR-100).' in tex
 assert 'For fixed extractors' not in text
-# References occupy their own final panel, not the footer.
+# Restore the original numbered citation system and dedicated references panel.
 assert r'\sectitle{10}{References}' in tex
-assert r'\draw[panel] (105.5,6) rectangle (138,21.5)' in tex
-for entry in (ROOT/'references.tex').read_text().splitlines():
- if not entry.startswith(r'\node['):continue
- x,y=map(float,re.search(r'at \(([^,]+),([^\)]+)\)',entry).groups())
- assert 106<x<137 and 7<y<20,entry
-# Numbered citations resolve to a compact bibliography with primary publication links.
+assert r'\draw[panel] (104.2,6) rectangle (138,21.5)' in tex
+assert r'\input{references.tex}' in tex
 references=json.loads((ROOT/'data/references.json').read_text())['entries']
 reference_tex=(ROOT/'references.tex').read_text()
 assert [r['id'] for r in references]==list(range(1,7))
 for ref in references:
  assert r'\pcite{'+str(ref['id'])+'}' in tex,ref
  assert r'\hypertarget{ref:'+str(ref['id'])+'}' in reference_tex,ref
- assert ref['title'] in flat_text and ref['url'] in reference_tex,ref
+ # PDF extraction drops hyphens at line ends; retain exact title spelling in source.
+ assert ref['title'] in reference_tex and ref['url'] in reference_tex,ref
+ assert re.sub(r'-\s*', '', ref['title']) in re.sub(r'-\s*', '', flat_text),ref
  assert ref['venue']+', '+str(ref['year']) in flat_text,ref
+for entry in reference_tex.splitlines():
+ if not entry.startswith(r'\node['):continue
+ x,y=map(float,re.search(r'at \(([^,]+),([^\)]+)\)',entry).groups())
+ assert 104.2<x<138 and 7<y<20,entry
 photo_sources=json.loads((ROOT/'data/illustration_sources.json').read_text())
 assert len(photo_sources['images'])==4
 for photo in photo_sources['images']:
@@ -122,11 +137,12 @@ for source,name in [('Ours_Bidirectional','extractor'),('Ensembling','ensembling
  dims=subprocess.check_output(['pdfinfo',str(ROOT/f'assets/generated/{name}.pdf')],text=True)
  pw,ph=map(float,re.search(r'Page size:\s+([\d.]+) x ([\d.]+)',dims).groups())
  panel_width=33
- print_height=38.6 if name=='extractor' else 37.0
+ print_height=37.4 if name=='extractor' else 35.5
  diagrams[name]={'checked_cells':len(new),'geometry_font_sizes_alignment':'Identical to original; score-cell left inset adjusted from -2 to 2 and three seed-group labels inset by 6 units to clear dashed borders.' if name=='ensembling' else 'Identical to original for all retained cells.','geometry_sha256':hashlib.sha256(b''.join(geometry)).hexdigest(),'horizontal_padding_each_side_cm':round((panel_width-print_height*pw/ph)/2,3)}
 # Body words must remain within one of the ten panel rectangles.
 cm=72/2.54
-panel_cm=[(2,53,35,79.5),(2,6,35,51.5),(36.5,32,69.5,79.5),(36.5,6,69.5,30.5),(71,48,104,79.5),(71,26,104,46.5),(71,6,104,24.5),(105.5,33,138,79.5),(105.5,22.4,138,32.1),(105.5,6,138,21.5)]
+panel_cm=[tuple(map(float,coords)) for coords in re.findall(r'\\draw\[panel\]\s*\(([-\d.]+),([-\d.]+)\)\s*rectangle\s*\(([-\d.]+),([-\d.]+)\)',tex)]
+assert len(panel_cm)==10
 panel_rects=[(x0*cm,(90-y1)*cm,x1*cm,(90-y0)*cm) for x0,y0,x1,y1 in panel_cm]
 for word in words:
  box=tuple(float(word.get(k)) for k in ['xMin','yMin','xMax','yMax'])
@@ -278,11 +294,11 @@ for i,(row,point) in enumerate(zip(circle_rows,circle_source['pdf_mean_line_xy']
 assert next(int(r['feature_width']) for r in circle_rows if r['original_width']=='true')==8800
 
 # Reading order must run down each column before moving right.
-reading_columns=[(['01','02'],(2,35)),(['03','04'],(36.5,69.5)),(['05','06','07'],(71,104)),(['08','09','10'],(105.5,138))]
+reading_columns=[(['01','02'],(2,35)),(['03','04'],(36.5,69.5)),(['05','06','07'],(71,102.7)),(['08','09','10'],(104.2,138))]
 section_words={}
 for label in [f'{i:02}' for i in range(1,11)]:
  left=next(bounds[0] for labels,bounds in reading_columns if label in labels)
- title_x=left+(1.25 if left==105.5 else 1.5)
+ title_x=left+(1.25 if left==104.2 else 1.5)
  found=[t for t in words if t.text==label and abs(float(t.get('xMin'))*2.54/72-title_x)<.2]
  assert len(found)==1,(label,len(found))
  section_words[label]=found[0]
@@ -296,7 +312,7 @@ for labels,(left,right) in reading_columns:
 
 # The original example vectors remain an exact arithmetic-mean illustration.
 assert [(20+10+0)/3,(40+80+99)/3,(40+10+1)/3]==[10,73,17]
-summary={'pages':1,'dimensions_cm':[round(w*2.54/72,3),round(h*2.54/72,3)],'font_check':'All fonts embedded; TeX Gyre Termes X text and matching newtx math only.','text_bounds':'All extracted words within page and their panels.','references':'Six linked references; EFC++, AdaGauss, ACIL, FeCAM, BiRC2D and streaming LDA; primary publication metadata checked.' ,'contacts':'Both verified contact emails present.','title':'Single line.','layout':'Four columns, read down then across; consecutive sections 01-10; unified ablations, conclusions, then references.','ensemble_inset':'Removed as requested; retained cells preserve original geometry. Formal prediction now defines each head and its concatenated group features.','task_examples':'Four verified photo assets; Cats/Dogs then Birds/Cars; testing over all seen classes.','latex_warnings':0,'retained_original_assets':'All six match their original SHA-256 hashes.','reading_order':{'columns':[['01','02'],['03','04'],['05','06','07'],['08','09','10']],'section_number_positions_verified':True,'navigation_labels_and_arrows':False,'ablations_grouped':True,'native_tables':['Spatial feature extractor','Classification head'],'conclusions':'Fourth column, followed by References.'},'main_results':{'rows_verified_against_pdf':132,'mean_final_accuracies_and_sds':True,'all_three_gains_verified':True},'component_evidence':{'extractor_and_head_rows_verified':42,'fixed_budget_allocations_verified':3,'all_reported_variants_retained':True},'training_times':{'source':'Updated paper, Table 2','candidate_times_verified_against_pdf':18,'comparison_rows':timing_comparisons,'presentation':'Horizontal bars on a shared minutes scale with numeric means and SDs.'},'feature_widths':{'source':'Updated paper, Appendix C.6, Table 9','rows_verified_against_pdf':13,'best_improvement_over_original_width_pp':width_gains,'fixed_other_hyperparameters':True,'circle_curve':{'points':15,'heads':8,'seeds':5,'width_mapping':'d=1100m','width_range':[1100,16500],'source':'Figure 2 middle panel, vector-derived means'}},'diagrams':diagrams,'visual_review':'Whole-page and enlarged problem, model, head, accuracy, timing and feature-width crops inspected; score labels clear all bar borders.','pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
+summary={'pages':1,'dimensions_cm':[round(w*2.54/72,3),round(h*2.54/72,3)],'font_check':'All fonts embedded; TeX Gyre Termes X text and matching newtx math only.','text_bounds':'All extracted words within page and their panels.','references':'Six numbered citations and the original References panel, with linked publication titles.' ,'contacts':'Both verified contact emails present.','title':'Single line.','layout':'Four columns, read down then across; consecutive sections 01-10; ablations, concise conclusions and references; component rationale is in the method panels.','ensemble_inset':'Removed as requested; retained cells preserve original geometry. The full-model overview links extractors to section 02 and prediction heads to section 04. Group features equal concatenated single-reservoir embeddings.','task_examples':'Four verified photo assets; Cats/Dogs then Birds/Cars; testing over all seen classes.','latex_warnings':0,'retained_original_assets':'All six match their original SHA-256 hashes.','reading_order':{'columns':[['01','02'],['03','04'],['05','06','07'],['08','09','10']],'section_number_positions_verified':True,'navigation_labels_and_arrows':False,'ablations_grouped':True,'native_tables':['Spatial feature extractor','Classification head'],'conclusions':'Fourth column, with only the three accepted takeaways, followed by References.'},'main_results':{'rows_verified_against_pdf':132,'mean_final_accuracies_and_sds':True,'all_three_gains_verified':True},'component_evidence':{'extractor_and_head_rows_verified':42,'fixed_budget_allocations_verified':3,'all_reported_variants_retained':True},'training_times':{'source':'Updated paper, Table 2','candidate_times_verified_against_pdf':18,'comparison_rows':timing_comparisons,'presentation':'Horizontal bars on a shared minutes scale with numeric means and SDs.'},'feature_widths':{'source':'Updated paper, Appendix C.6, Table 9','rows_verified_against_pdf':13,'best_improvement_over_original_width_pp':width_gains,'fixed_other_hyperparameters':True,'circle_curve':{'points':15,'heads':8,'seeds':5,'width_mapping':'d=1100m','width_range':[1100,16500],'source':'Figure 2 middle panel, vector-derived means'}},'diagrams':diagrams,'visual_review':'Whole-page and enlarged problem, model, head, accuracy, timing and feature-width crops inspected; score labels clear all bar borders.','pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
 (ROOT/'build/validation.json').write_text(json.dumps(summary,indent=2)+'\n')
 bbox.unlink()
 print(json.dumps(summary,indent=2))

@@ -1,0 +1,81 @@
+{
+  "status": "pass",
+  "pdf": "output/pdf/neurips_poster.pdf",
+  "pdf_sha256": "27b1c85b49a5ebf409a5fd648f02c9a5ed2a57f6b74e2385d7994502e46ee160",
+  "source_records_checked": 223,
+  "record_counts": {
+    "main_results": 132,
+    "training_times": 18,
+    "baseline_widths": 13,
+    "circle_width_points": 15,
+    "extractor_and_head_ablations": 42,
+    "fixed_budget_allocations": 3
+  },
+  "corrections": [
+    "Qualified width takeaway to gains beyond the original baseline widths.",
+    "Explicitly identified CIFAR-100 for width and fixed-budget studies.",
+    "Corrected feature-bias grammar to biased toward."
+  ],
+  "checks": {
+    "main_means_final_accuracies_and_standard_deviations": true,
+    "displayed_gains": true,
+    "displayed_training_times_and_standard_deviations": true,
+    "ablation_values_and_standard_deviations": true,
+    "notation_and_diagram_equivalence": true,
+    "six_reference_metadata_records": true,
+    "unique_external_publication_urls": 6,
+    "contact_mailto_links": 2,
+    "embedded_matching_fonts": true,
+    "dimensions_cm": [
+      140.0,
+      90.0
+    ],
+    "latex_warnings": 0,
+    "page_and_panel_bounds": true,
+    "latest_render_visually_inspected": true,
+    "clean_snapshot_build": true,
+    "latest_source_build_and_validation": true,
+    "section_count": 10,
+    "full_model_overview_and_detail_cross_references": true,
+    "single_reservoir_vs_group_embedding_defined": true,
+    "component_rationale_supported_by_ablations": true,
+    "component_rationale_in_method_panels": true,
+    "no_standalone_component_rationale_section": true,
+    "reference_anchors_inside_references_panel": true,
+    "numbered_citation_links": 7,
+    "unique_reference_destinations": 6,
+    "ablation_purpose_sentence": true,
+    "takeaway_font_matches_budget_sentence": true,
+    "takeaway_single_line_without_forced_wrap": true,
+    "column_widths_cm": [
+      33,
+      33,
+      31.7,
+      33.8
+    ]
+  },
+  "known_paper_code_mismatch": {
+    "paper": "Section 3.2 and Appendix A describe averaging softmax probabilities.",
+    "implementation": "The pinned public implementation averages raw SLDA class scores and applies argmax. Head parameters are not averaged.",
+    "poster": "Follows the implementation, using average head scores.",
+    "paper_url": "https://arxiv.org/html/2606.27095v2#S3.SS2",
+    "code_url": "https://github.com/augustinasjucas/circle/blob/c0518b85a22ec0cdab14f6cda94ebe4399b8547b/continual/learners/reservoir_learner.py#L160-L170"
+  },
+  "limits": [
+    "CIRCLE width points are vector-derived means from the paper figure, not recovered seed-level measurements.",
+    "The CIRCLE and baseline width studies use different width mechanisms and seed counts, and are not an equal-budget comparison.",
+    "No remaining numerical or layout issues were found in the checked version."
+  ],
+  "preserved_concurrent_edits": [
+    "Existing dynamic panel-bound validation, timing and ablation notes, seed-group label insets, accepted conclusions and Freeze after first task wording."
+  ],
+  "previous_audit_at_utc": "2026-12-01T02:03:26.817135+00:00",
+  "audited_on": "2026-12-02",
+  "current_revision": [
+    "Restored the original six numbered references and References panel beneath Conclusions.",
+    "All seven numbered citation links resolve to the six corresponding entries in panel 10.",
+    "Retained the clearer CIRCLE overview, two-level ensembling description, explicit single-reservoir output label and method-panel rationale.",
+    "Conclusions remains limited to the three accepted takeaways.",
+    "Ablation takeaway matches the budget sentence at 23/29 pt and stays on one line. The last column gains 1.3 cm from the third column; ablation table font sizes and all result values are unchanged."
+  ]
+}

@@ -11,21 +11,34 @@ this document as context rather than a reason to undo later user-approved change
 
 - Final PDF: `output/pdf/neurips_poster.pdf` (identical to root `poster.pdf`).
 - Format: **140 x 90 cm landscape**, NeurIPS 2026 main conference. Do not exceed it.
+- Column widths are 33, 33, 31.7 and 33.8 cm. The last column gained 1.3 cm
+  from the third column so the ablation takeaway fits at the budget sentence font size.
 - Full title is on one line. Four columns read **down, then across**, sections 01-10.
 - 01: Cold-start EFCIL definition, photo task examples, requirements and method families.
-- 02: Feature extractor (phi_s), attributed as “Based on BiRC2D [5]”. Use numeric
-  citation style consistently. Do not combine author-year and bracketed citations.
-- 03-04: Original ensembling diagram, then a compact streaming LDA classification head.
+- 02: One adapted BiRC2D feature extractor (phi_s), with its spatial-structure and
+  no-backbone-training rationale in the short introductory paragraph.
+  Its diagram output is explicitly labeled Embedding phi_s(x), a single reservoir
+  embedding rather than a concatenated group vector.
+- 03: CIRCLE overview, the full model. Its caption explicitly describes two-level
+  feature and prediction ensembling: group independent random instances phi_s (02),
+  concatenate their outputs, send each group to an independent head h_i (04), then
+  average head scores. Section 04 explains the h_i boxes and gives the SLDA rationale
+  alongside the closed-form readout explanation.
   Its six feature extractors use phi_1 through phi_6 in the same glyph form as LaTeX
   phi_s (Unicode U+03D5 in the draw.io HTML labels). Do not substitute psi or U+03C6.
   Below the ensemble, “Formally,” introduces the prediction equation and explicitly
-  defines h_i and z_i = concat_{s in G_i} phi_s(x), the group-concatenated features.
+  defines h_i as a prediction head and z_i = Phi_{G_i}(x) =
+  concat_{s in G_i} phi_s(x), the group-concatenated features.
   Keep this as one continuous, left-aligned 24/30 pt sentence with natural line
   wrapping. Do not insert manual line breaks before “where” or display the equation.
 - 05-07: Horizon accuracy curves, training-time bars, and width study including CIRCLE.
   Width takeaway: “Baselines gain little beyond their original widths. More reservoir features help CIRCLE.” The CIFAR-100 protocol note sits above the plot. The fixed-budget plot identifies CIFAR-100 in the explanatory sentence below its heading. The width takeaway refers to gains beyond the
   original baseline widths, not gains from the smallest tested widths.
-- 08: Extractor and head ablations are native LaTeX tables.
+- 08: A larger, single-line takeaway at the bottom of the panel states that the ablations
+  support the choices of BiRC2D features, SLDA heads and two-level ensembling.
+  It uses 23/29 pt type, matching the budget sentence, below the reservoir plot
+  with no forced line break. Extractor and head ablations
+  are native LaTeX tables.
   Each retains all seven variants across three datasets, means and uncertainties,
   matching dataset columns and bold CIRCLE rows. Both use “ImgNet-Subset” to keep
   all dataset headers on one line. The 16-reservoir allocation is a plot.
@@ -35,9 +48,11 @@ this document as context rather than a reason to undo later user-approved change
 - 09: Three concise conclusions cover the method contribution, measured results and
   short-horizon limitation. The first point emphasizes the data-free approach to cold-start EFCIL and its
   avoidance of first-task feature bias and representation drift. Both verified author emails appear in the header.
-- Six numbered citations link to dedicated panel 10 below Conclusions: EFC++, AdaGauss,
-  ACIL, FeCAM, BiRC2D and streaming LDA. EFC++ cites the published IJCV 2026 version.
-  The last column is 08 Ablations, 09 Conclusions, 10 References. Preserve the citations. `references.tex` and `data/references.json` hold their details.
+- The original numbered citation system is restored: six sources [1]-[6] and
+  dedicated panel 10, References, below Conclusions. Full publication titles link
+  to their sources. Use references.tex and data/references.json for the entries.
+  Section 09 contains only the three accepted conclusions. The component rationale
+  remains in 02 and 04, with no separate rationale subsection.
 - Compact experiment notes: training times show T=20, NVIDIA L40S and 3 seeds.
   The width note shows only CIFAR-100 and T=20, as requested.
   Width mappings, head counts and seed details remain in the source metadata. The section 08 metric line states T=20 and 5 seeds once for all
@@ -51,11 +66,14 @@ this document as context rather than a reason to undo later user-approved change
 - Train throughout: “They suffer from feature drift and can accumulate approximation errors.”
 - Freeze after first task: “Their feature extractor is biased toward the first classes,
   limiting transfer to later tasks.”
-- Ensemble subtitle: “Concatenate features within groups, average head scores.”
+- Overview introduction: “Two-level ensembling.” It explains random feature extractor
+  instances, grouped concatenation, independent prediction heads and score averaging,
+  explicitly naming feature ensembling and prediction ensembling.
 - First conclusion: “CIRCLE demonstrates a data-free approach to cold-start EFCIL that avoids first-task feature bias and representation drift.”
 - Second conclusion: “CIRCLE achieves the best long-horizon accuracy and lowest measured training time on all three benchmarks.”
 - Third conclusion: “Trained-backbone methods lead at short horizons.”
-- Use “Based on BiRC2D [5]” and the numbered citations, not mixed author-year/[number] style.
+- Use numbered citations consistently, with the original References panel.
+  BiRC2D is [5] and streaming LDA is [6].
 
 ## Author preferences to preserve
 

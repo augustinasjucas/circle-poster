@@ -129,9 +129,9 @@ EXTRACTOR_LABELS={"Random ResNet-18 (BN)":"Random ResNet-18 (BN)","Random ResNet
 HEAD_LABELS={"Euclidean NCM":"Euclidean NCM","Cosine NCM":"Cosine NCM","Ridge RLS":"Ridge RLS","Diagonal LDA":"Diagonal LDA","FeCAM Mahalanobis":"FeCAM-Maha.","QDA (class-spec. cov)":"QDA","SLDA (CIRCLE)":"SLDA (CIRCLE)"}
 for kind,labels,y,filename in [("extractor",EXTRACTOR_LABELS,71.7,"extractor_ablation"),("head",HEAD_LABELS,56.6,"head_ablation")]:
     lines=[r"% All seven variants, mean incremental accuracy and sample SD.",
-           r"\node[anchor=north west,inner sep=0pt,text=ink] at (106.75,%.1f) {"%y,
+           r"\node[anchor=north west,inner sep=0pt,text=ink] at (105.45,%.1f) {"%y,
            r"\fs{23}{30}\renewcommand{\arraystretch}{1.07}",
-           r"\begin{tabular}{@{}p{10.5cm}@{}*{3}{>{\raggedleft\arraybackslash}p{6.5cm}@{}}}",
+           r"\begin{tabular}{@{}p{10.5cm}@{}*{3}{>{\raggedleft\arraybackslash}p{6.933333cm}@{}}}",
            r"\toprule",
            r"\textbf{Method} & {\fs{22}{28}\textbf{CIFAR-100}} & {\fs{22}{28}\textbf{TinyImageNet}} & {\fs{22}{28}\textbf{ImgNet-Subset}} \\",
            r"\midrule"]
